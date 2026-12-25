@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Revisa el formato, las citas y las referencias APA 7 de un plan de tesis. El archivo no sale de tu equipo.">
+<title>Revisor de plan de tesis</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 16l8-6v12z' fill='%23b81f2d'/%3E%3Cpath d='M10 10h6v12h-6z' fill='%23b81f2d'/%3E%3Cpath d='M16 10h6v12h-6z' fill='%231f4e9c'/%3E%3Cpath d='M22 10l8 6-8 6z' fill='%231f4e9c'/%3E%3C/svg%3E">
+<style>
+:root{--fondo:#eef2f6;--hoja:#fff;--tinta:#1a2433;--suave:#516072;--linea:#ccd6e2;--rojo:#b81f2d;--azul:#1f4e9c;--rojo-luz:#fbe3e4;--azul-luz:#dfe9f8;--madera:#e2bd8b;
+ --ui:Candara,Optima,"Segoe UI","Noto Sans",sans-serif;--doc:"Times New Roman",Times,"Liberation Serif",serif;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--fondo:#151b24;--hoja:#1e2632;--tinta:#e8edf4;--suave:#a5b3c4;--linea:#3a4759;--rojo:#ff9a9f;--azul:#9dc0ff;--rojo-luz:#53262b;--azul-luz:#243a5e;--madera:#b99566}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:1.0625rem/1.55 var(--ui);font-variant-numeric:lining-nums}
+.ancho{max-width:46rem;margin:0 auto;padding:0 1.125rem}
+header{padding:2.25rem 0 1.25rem}
+h1{font:700 clamp(1.9rem,6vw,2.6rem)/1.1 var(--doc);margin:0 0 .6rem;text-wrap:balance}
+header p{margin:0;max-width:36rem;color:var(--suave)}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
+
+[role=tablist]{display:flex;gap:.25rem;border-bottom:2px solid var(--tinta)}
+[role=tab]{flex:0 1 auto;border:0;background:none;padding:.65rem 1rem;cursor:pointer;color:var(--suave);border-radius:.3rem .3rem 0 0}
+[role=tab]:hover{color:var(--tinta)}
+[role=tab][aria-selected=true]{background:var(--tinta);color:var(--hoja);font-weight:700}
+.panel{background:var(--hoja);padding:1.5rem 1.25rem 1.75rem;border-radius:0 0 .3rem .3rem}
+.panel h2{font:700 1.3rem/1.25 var(--ui);margin:0 0 .35rem}
+.panel>p{margin:.1rem 0 1rem;max-width:38rem}
+.nota{color:var(--suave);font-size:.97rem}
+.soltar{display:block;border:2px dashed var(--linea);border-radius:.3rem;padding:1.6rem 1.1rem;cursor:pointer;text-align:center}
+.soltar:hover,.soltar.encima{border-color:var(--azul);background:var(--azul-luz)}
+.soltar:focus-within{outline:3px solid var(--azul);outline-offset:2px}
+.soltar input{position:absolute;opacity:0;width:1px;height:1px}
+.soltar b{display:block;font-size:1.12rem}
+.campo{width:100%;min-height:10.5rem;padding:.8rem .9rem;border:1px solid var(--suave);border-radius:.3rem;background:var(--hoja);font:1.1rem/1.6 var(--doc);resize:vertical;display:block;overflow-wrap:anywhere}
+.campo.corto{min-height:6.5rem}
+.campo[contenteditable]:empty::before{content:attr(data-ayuda);color:var(--suave)}
+.fila{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin-top:.8rem}
+.fila .cuenta{margin-left:auto;color:var(--suave);font-size:.97rem}
+.cuenta.pasado{color:var(--rojo);font-weight:700}
+.accion{background:var(--tinta);color:var(--hoja);border:1px solid var(--tinta);border-radius:.3rem;padding:.6rem 1.15rem;font-weight:700;cursor:pointer}
+.accion:hover{background:var(--azul);border-color:var(--azul)}
+.otra{background:none;border:1px solid var(--suave);border-radius:.3rem;padding:.4rem .85rem;cursor:pointer}
+.otra:hover{border-color:var(--azul);color:var(--azul)}
+fieldset{border:0;padding:0;margin:0 0 .9rem}legend{padding:0;margin-bottom:.35rem;font-weight:700}
+.tipos{display:flex;flex-wrap:wrap;gap:.45rem}
+.tipos label{border:1px solid var(--suave);border-radius:.3rem;padding:.35rem .8rem;cursor:pointer}
+.tipos input{accent-color:var(--azul);margin:0 .35rem 0 0}
+.tipos label:has(:checked){background:var(--azul-luz);border-color:var(--azul)}
+.modelo{font:1.05rem/1.55 var(--doc);padding-left:2rem;text-indent:-2rem;margin:.2rem 0 1rem!important;overflow-wrap:anywhere}
+.aviso{border:1px solid var(--rojo);background:var(--rojo-luz);border-radius:.3rem;padding:.7rem .95rem;margin-top:1rem}
+
+/* El lápiz bicolor: resume cuánto hay de rojo y de azul */
+.lapiz{display:flex;height:1.5rem;margin:1.1rem 0 .55rem}
+.lapiz i{flex:0 0 1.9rem;background:var(--madera);clip-path:polygon(0 50%,100% 0,100% 100%);position:relative}
+.lapiz i::after{content:"";position:absolute;inset:0;background:#b81f2d;clip-path:polygon(0 50%,38% 31%,38% 69%)}
+.lapiz i:last-child{transform:scaleX(-1)}.lapiz i:last-child::after{background:#1f4e9c}
+.lapiz span{min-width:.6rem;transition:flex-grow .5s;background-image:linear-gradient(rgba(255,255,255,.28) 0 30%,transparent 30% 70%,rgba(0,0,0,.2) 70%)}
+.lapiz .r{background-color:#b81f2d}.lapiz .a{background-color:#1f4e9c}
+.leyenda{display:flex;justify-content:space-between;gap:1rem}
+.leyenda b{font-size:1.2rem}.leyenda div:last-child{text-align:right}
+.rojo{color:var(--rojo)}.azul{color:var(--azul)}
+.leyenda small{display:block;color:var(--suave);font-size:.95rem;line-height:1.35}
+@media (prefers-reduced-motion:reduce){.lapiz span{transition:none}}
+
+.resultado{padding-top:1.75rem}
+.resultado h2{font:700 1.3rem/1.25 var(--ui);margin:0;overflow-wrap:anywhere}
+.resultado h2:focus{outline:none}
+.resultado h3{font:700 1.12rem/1.3 var(--ui);margin:1.8rem 0 .3rem;padding-bottom:.35rem;border-bottom:2px solid var(--tinta)}
+details.h{border-bottom:1px solid var(--linea)}
+details.h summary{display:grid;grid-template-columns:2.6rem 1fr auto;gap:.6rem;align-items:baseline;padding:.6rem .2rem;cursor:pointer;list-style:none}
+details.h summary::-webkit-details-marker{display:none}
+details.h summary:hover .t{text-decoration:underline;text-underline-offset:.2em}
+details.h .n{font-weight:700;font-size:1.15rem;text-align:right}
+details.h .t{font-weight:600}
+details.h .ver{width:.55rem;height:.55rem;border:solid var(--suave);border-width:0 2px 2px 0;transform:rotate(45deg);align-self:center;margin-right:.4rem}
+details.h[open] .ver{transform:rotate(225deg)}
+.dentro{padding:0 .2rem 1rem 3.4rem}
+.dentro p{margin:0 0 .6rem;max-width:36rem}
+.lug{list-style:none;margin:0;padding:0}
+.lug li{padding:.4rem 0;border-top:1px dotted var(--linea)}
+.lug .d{display:block;color:var(--suave);font-size:.95rem;line-height:1.35}
+.lug .x{font-family:var(--doc);overflow-wrap:anywhere}
+mark{background:var(--rojo-luz);color:inherit;border-bottom:2px solid var(--rojo);padding:0 .08em;white-space:pre-wrap;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark.revisar{background:var(--azul-luz);border-color:var(--azul)}
+mark sup{font:700 .72em/1 var(--ui);color:var(--rojo);margin-left:.1em}mark.revisar sup{color:var(--azul)}
+.marcado{font:1.15rem/1.85 var(--doc);background:var(--hoja);border-radius:.3rem;padding:1rem 1.15rem;margin:1rem 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.obs{margin:0;padding:0;list-style:none}
+.obs li{display:grid;grid-template-columns:2rem 1fr;gap:.6rem;padding:.65rem 0;border-top:1px solid var(--linea)}
+.obs .n{font-weight:700;text-align:right}.obs b{display:block}
+.pie{margin:2.5rem 0 3rem;padding-top:1.1rem;border-top:1px solid var(--linea);color:var(--suave)}
+.pie h2{font:700 1.1rem/1.3 var(--ui);color:var(--tinta);margin:0 0 .4rem}.pie ul{margin:0;padding-left:1.15rem}
+[hidden]{display:none!important}
+@media (max-width:30rem){[role=tab]{flex:1;padding:.65rem .3rem}.dentro{padding-left:.2rem}details.h summary{grid-template-columns:2rem 1fr auto}.panel{padding:1.25rem 1rem 1.5rem}}
+@media print{:root{--fondo:#fff;--hoja:#fff;--tinta:#000;--suave:#444;--linea:#bbb;--rojo:#b81f2d;--azul:#1f4e9c;--rojo-luz:#fff;--azul-luz:#fff}
+ header,[role=tablist],.panel,.pie,.botones,.ver{display:none!important}body{font-size:11pt}.lapiz span,.lapiz i,.lapiz i::after{print-color-adjust:exact;-webkit-print-color-adjust:exact}details.h{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="ancho">
+<header>
+  <h1>Revisor de plan de tesis</h1>
+  <p>Busca errores de formato, citas y referencias según la guía de tesis 2026 y APA 7. Te dice qué corregir y dónde. No reescribe tu texto.</p>
+</header>
+<main>
+  <div role="tablist" aria-label="Qué quieres revisar">
+    <button role="tab" id="t-doc" aria-controls="p-doc" aria-selected="true">Documento</button>
+    <button role="tab" id="t-par" aria-controls="p-par" aria-selected="false" tabindex="-1">Párrafo</button>
+    <button role="tab" id="t-ref" aria-controls="p-ref" aria-selected="false" tabindex="-1">Referencia</button>
+  </div>
+
+  <section role="tabpanel" id="p-doc" aria-labelledby="t-doc">
+    <div class="panel">
+      <h2>Revisa tu plan completo</h2>
+      <p>Sube el archivo de Word. La página lo lee en tu equipo: no se envía ni se guarda en ningún lugar.</p>
+      <label class="soltar" id="soltar"><input type="file" id="archivo" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><b>Elegir archivo .docx</b><span class="nota">o arrástralo hasta aquí</span></label>
+      <p class="nota" style="margin:.8rem 0 0">¿Escribes en Google Docs? Usa Archivo &gt; Descargar &gt; Microsoft Word (.docx).</p>
+      <div id="aviso-doc" role="alert"></div>
+    </div>
+    <div class="resultado" id="r-doc" hidden></div>
+  </section>
+
+  <section role="tabpanel" id="p-par" aria-labelledby="t-par" hidden>
+    <div class="panel">
+      <h2>Revisa un párrafo</h2>
+      <p>Mira la puntuación y la forma de las citas. Pega un solo párrafo.</p>
+      <label for="parrafo" hidden>Párrafo</label>
+      <textarea class="campo" id="parrafo" spellcheck="true" placeholder="Pega aquí tu párrafo"></textarea>
+      <div class="fila"><button class="accion" id="b-par">Revisar párrafo</button><span class="cuenta" id="c-par"></span></div>
+      <div id="aviso-par" role="alert"></div>
+    </div>
+    <div class="resultado" id="r-par" hidden></div>
+  </section>
+
+  <section role="tabpanel" id="p-ref" aria-labelledby="t-ref" hidden>
+    <div class="panel">
+      <h2>Revisa una referencia</h2>
+      <fieldset><legend>¿Qué tipo de fuente es?</legend>
+        <div class="tipos" id="tipos">
+          <label><input type="radio" name="tipo" value="libro" checked>Libro</label>
+          <label><input type="radio" name="tipo" value="articulo">Artículo de revista</label>
+          <label><input type="radio" name="tipo" value="tesis">Tesis</label>
+          <label><input type="radio" name="tipo" value="web">Página web o informe</label>
+        </div>
+      </fieldset>
+      <p class="nota" style="margin:0">Modelo:</p>
+      <p class="modelo" id="modelo"></p>
+      <div class="campo corto" id="referencia" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Referencia" data-ayuda="Pega aquí la referencia desde Word, con sus cursivas"></div>
+      <div class="fila"><button class="accion" id="b-ref">Revisar referencia</button><button class="otra" id="b-cur" title="Ctrl + I"><i>Cursiva</i></button><span class="cuenta" id="c-ref"></span></div>
+      <div id="aviso-ref" role="alert"></div>
+    </div>
+    <div class="resultado" id="r-ref" hidden></div>
+  </section>
+</main>
+<footer class="pie">
+  <h2>Lo que esta página no puede ver</h2>
+  <ul>
+    <li>Si la cita dice lo mismo que el autor, o si la fuente existe.</li>
+    <li>Si los objetivos, las preguntas y las hipótesis se corresponden.</li>
+    <li>La redacción y la mayoría de las faltas de ortografía. Para eso usa también el corrector de Word.</li>
+  </ul>
+  <p>Puede equivocarse. Si algo no te queda claro, manda la guía y tu asesora o asesor.</p>
+</footer>
+</div>
+<script>
+"use strict";
+/* ============================================================
+   1. REGLAS QUE SE PUEDEN CAMBIAR
+   Fuente: "Pautas, esquemas de tesis y productos académicos 2026"
+   y precisiones de la docente (márgenes, "Capítulo I.", "y").
+   Medidas en centímetros y puntos.
+   ============================================================ */
+const REGLAS = {
+  letra: "Times New Roman",
+  tamano: 12,
+  tamanoTituloCaratula: 14,
+  interlineado: 2,
+  espacioParrafo: 6,          // puntos, antes y después
+  toleranciaEspacio: 1,       // acepta de 5 a 7 puntos
+  sangria: 1.27,
+  toleranciaSangria: 0.06,    // acepta 1,25
+  margen: 2.54,
+  toleranciaMargen: 0.05,     // acepta 2,5
+  palabrasTitulo: [12, 20],
+  maxCaracteresParrafo: 1500, // límite de la casilla "Un párrafo"
+  maxCaracteresReferencia: 700,
+  largoEnlace: 70,            // desde aquí se sugiere acortar el enlace
+  palabrasOracionLarga: 60,
+  palabrasCitaEnBloque: 40,
+  maxMB: 40
+};
+
+/* Apartados que debe tener el plan. Cambia o agrega nombres aquí.
+   opcional: true = solo avisa en azul. */
+const ESTRUCTURA = [
+  { n: "Capítulo I. Planteamiento del problema", re: /planteamiento del problema/ },
+  { n: "Delimitación del problema", re: /(delimitacion|descripcion) del problema/ },
+  { n: "Pregunta de investigación", re: /(preguntas?|formulacion|definicion|problema) (de|del|general)/ },
+  { n: "Objetivos", re: /^objetivos?\b/ },
+  { n: "Justificación de la investigación", re: /^justificacion/ },
+  { n: "Capítulo II. Marco teórico", re: /capitulo ii\b.*marco teorico/ },
+  { n: "Antecedentes internacionales", re: /antecedentes internacionales/ },
+  { n: "Antecedentes nacionales", re: /antecedentes nacionales/ },
+  { n: "Bases teóricas", re: /^(bases teoricas|marco teorico)/ },
+  { n: "Hipótesis (si corresponde al tipo de estudio)", re: /^hipotesis/, opcional: true },
+  { n: "Capítulo III. Metodología", re: /capitulo iii\b.*metodolog/ },
+  { n: "Enfoque y diseño de la investigación", re: /enfoque/ },
+  { n: "Población y muestra, o participantes", re: /(poblacion|muestra|participantes)/ },
+  { n: "Variables y operacionalización, o categorías", re: /(variable|categoria)/ },
+  { n: "Instrumento", re: /^instrumento/ },
+  { n: "Validez", re: /validez/ },
+  { n: "Capítulo IV. Aspectos administrativos", re: /capitulo iv\b.*aspectos? administrativ/ },
+  { n: "Cronograma", re: /^cronograma/ },
+  { n: "Recursos", re: /^recursos/ },
+  { n: "Referencias", re: /^referencias/ },
+  { n: "Apéndice 1. Matriz de consistencia", re: /matriz de consistencia/, libre: true }
+];
+
+/* Siglas frecuentes, para relacionar la cita con la referencia. */
+const SIGLAS = {
+  unesco: /naciones unidas para la educacion/, cepal: /comision economica para america latina/,
+  minedu: /ministerio de educacion/, oms: /organizacion mundial de la salud/, ops: /organizacion panamericana de la salud/,
+  unicef: /fondo de las naciones unidas para la infancia/, onu: /^organizacion de las naciones unidas$/,
+  oei: /estados iberoamericanos/, oea: /estados americanos/, inei: /instituto nacional de estadistica/, inc: /instituto nacional de cultura/,
+  mincul: /ministerio de cultura/, ensfjma: /superior de folklore/
+};
+
+/* Palabras que casi siempre son un error de tilde. */
+const TILDES = { capitulo:"capítulo", metodologia:"metodología", hipotesis:"hipótesis", tambien:"también", ademas:"además", segun:"según", musica:"música", teoria:"teoría", parrafo:"párrafo", pagina:"página", indice:"índice", apendice:"apéndice", analisis:"análisis", enfasis:"énfasis", especificas:"específicas", especificos:"específicos", "asímismo":"asimismo", pedagogica:"pedagógica", ritmica:"rítmica", ritmicas:"rítmicas", teorico:"teórico", teorica:"teórica", folklorica:"folklórica", "étareo":"etario" };
+
+/* ============================================================
+   2. REGLAS DE PUNTUACIÓN Y CITAS (un párrafo)
+   Cada regla devuelve: id, grado (corregir | revisar), titulo,
+   regla (explicación con un ejemplo general) y posición.
+   ============================================================ */
+const norm = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[-–—]/g, " ").replace(/\s+/g, " ").trim();
+const nPalabras = s => (s.match(/[\p{L}\d]+(?:[.'’-][\p{L}\d]+)*/gu) || []).length;
+/* Tapa enlaces y correos con espacios del mismo largo para no revisarlos. */
+const taparEnlaces = s => s.replace(/(https?:\/\/|www\.)\S+|\S+@\S+\.\S+|\b10\.\d{4,}\/\S+/gi, m => { const c = /[).,;:\]”"]*$/.exec(m)[0]; return "x".repeat(m.length - c.length) + c; });
+
+const VERBOS = "señal(?:a|an|ó|aron)|sostien(?:e|en)|sostuv(?:o|ieron)|afirm(?:a|an|ó|aron)|mencion(?:a|an|ó|aron)|indic(?:a|an|ó|aron)|reconoc(?:e|en|ió|ieron)|defin(?:e|en|ió|ieron)|describ(?:e|en|ió|ieron)|plante(?:a|an|ó|aron)|propon(?:e|en)|propus(?:o|ieron)|consider(?:a|an|ó|aron)|explic(?:a|an|ó|aron)|manifiest(?:a|an)|manifest(?:ó|aron)|refier(?:e|en)|refiri(?:ó|eron)|conclu(?:ye|yen|yó|yeron)|adviert(?:e|en)|advirti(?:ó|eron)|estim(?:a|an|ó|aron)|hall(?:a|an|ó|aron)|enfatiz(?:a|an|ó|aron)|destac(?:a|an|ó|aron)|expres(?:a|an|ó|aron)|argument(?:a|an|ó|aron)|determin(?:a|an|ó|aron)|analiz(?:a|an|ó|aron)|investig(?:a|an|ó|aron)|evidenci(?:a|an|ó|aron)|demuestr(?:a|an)|demostr(?:ó|aron)|encontr(?:ó|aron)|encuentr(?:a|an)|realiz(?:a|an|ó|aron)|tuv(?:o|ieron)|da(?:n)? a conocer|resalt(?:a|an|ó|aron)|agreg(?:a|an|ó|aron)|precis(?:a|an|ó|aron)|sugier(?:e|en)|impuls(?:a|an|ó|aron)";
+const ANIO = "(?:1[5-9]\\d\\d|20\\d\\d)[a-z]?";
+const APE = "\\p{Lu}[\\p{L}'’-]+(?:\\s\\p{Lu}[\\p{L}'’-]+)?";
+
+function revisarTexto(texto, { completo = true } = {}) {
+  const out = [], t = taparEnlaces(texto);
+  const add = (id, grado, titulo, regla, i, f) => out.push({ id, grado, titulo, regla, i, f });
+  const each = (re, fn) => { for (const m of t.matchAll(re)) fn(m, m.index, m.index + m[0].length); };
+
+  /* --- Citas --- */
+  each(/&/g, (m, i, f) => { if (/\(|\d{4}|\p{Lu}/u.test(t.slice(Math.max(0, i - 40), i + 40))) add("c_y", "corregir", "Usa «y» entre autores, no «&»", "En las citas y en las referencias va siempre «y»: (Pérez y Rojas, 2020).", i, f); });
+  each(/\bet\.?\s+al\b\.?/gi, (m, i, f) => { if (m[0] !== "et al.") add("c_etal", "corregir", "«et al.» está mal escrito", "Se escribe et al., sin punto después de «et» y con punto después de «al».", i, f); });
+  each(new RegExp(`\\bet al\\.\\s+${ANIO}`, "gu"), (m, i, f) => add("c_coma", "corregir", "Falta la coma antes del año", "Dentro del paréntesis: (Pérez et al., 2020).", i, f));
+  each(new RegExp(`\\((${APE}(?:\\s(?:y|&)\\s${APE})?)\\s+${ANIO}\\)`, "gu"), (m, i, f) => add("c_coma", "corregir", "Falta la coma antes del año", "Dentro del paréntesis, el autor y el año se separan con coma: (Pérez, 2020).", i, f));
+  each(new RegExp(`\\(${APE},\\s${APE}(?:,\\s${APE})*,?\\s(?:y|&)\\s${APE},\\s${ANIO}`, "gu"), (m, i, f) => add("c_tres", "corregir", "Con tres o más autores se usa «et al.»", "Desde la primera cita va solo el primer autor: (Pérez et al., 2020).", i, f));
+  each(new RegExp(`${APE},\\s${APE}(?:,\\s${APE})*,?\\s(?:y|&)\\s${APE}\\s\\(${ANIO}`, "gu"), (m, i, f) => add("c_tres", "corregir", "Con tres o más autores se usa «et al.»", "Desde la primera cita va solo el primer autor: Pérez et al. (2020).", i, f));
+  each(new RegExp(`(?:\\p{L}|\\]),\\s+\\(${ANIO}\\)`, "gu"), (m, i, f) => add("c_coma_sobra", "corregir", "Sobra la coma entre el autor y el paréntesis", "Cuando el autor va en la oración, el año lo sigue sin coma: Pérez (2020).", i, f));
+  each(/\(\[[^\]]+\]/g, (m, i, f) => add("c_sigla", "corregir", "La sigla está mal colocada", "Primera vez, fuera del paréntesis: Ministerio de Educación (MINEDU, 2016). Dentro: (Ministerio de Educación [MINEDU], 2016).", i, f));
+  each(new RegExp(`\\((?:${APE}),\\s\\p{Lu}\\.(?:\\s?\\p{Lu}\\.)*,?\\s${ANIO}`, "gu"), (m, i, f) => add("c_inicial", "corregir", "En la cita no van las iniciales del nombre", "Solo el apellido y el año: (Pérez, 2020).", i, f));
+  each(/\b(según|para|de acuerdo con|de acuerdo a|como señala|como indica)\s+\(\p{Lu}[^()]*\d{4}[^()]*\)/giu, (m, i, f) => add("c_segun", "corregir", "El autor debe ir fuera del paréntesis", "Si la oración empieza con «Según», solo el año va entre paréntesis: Según Pérez (2020).", i, f));
+  each(/\bn\.\s?d\./gi, (m, i, f) => add("c_sf", "corregir", "«n.d.» se escribe «s.f.» en español", "Cuando la fuente no tiene fecha: (Pérez, s.f.).", i, f));
+  each(/\b(ib[ií]d(?:em)?|op\.?\s?cit|loc\.?\s?cit)\b\.?/gi, (m, i, f) => add("c_ibid", "corregir", "APA no usa «ibíd.» ni «op. cit.»", "Se repite el autor y el año en cada cita.", i, f));
+  each(/\b(citado (?:por|en)|como se cita en)\b/gi, (m, i, f) => add("c_secundaria", "revisar", "Cita secundaria", "La forma en APA 7 es (Pérez, 1990, como se citó en Rojas, 2020). Úsala solo si no puedes leer la fuente original.", i, f));
+  each(/\by (?:otros|col\.|colaboradores|cols\.)\s*\(/gi, (m, i, f) => add("c_otros", "corregir", "Usa «et al.» en lugar de «y otros»", "Con tres o más autores: Pérez et al. (2020).", i, f - 1));
+  each(new RegExp(`[\\p{L}\\d”"»]\\.\\s?\\((?:${APE}|[A-Z]{3,})[^()]*,\\s${ANIO}[^()]*\\)`, "gu"), (m, i, f) => add("c_punto", "corregir", "El punto va después de la cita", "La oración termina después del paréntesis: … en la danza (Pérez, 2020).", i + 1, f));
+  each(/\bp{1,2}\.\d/gi, (m, i, f) => add("c_pag_esp", "corregir", "Falta un espacio en el número de página", "Se escribe p. 15 o pp. 15-17.", i, f));
+  each(/\b[Pp](?:ágs?|ags?|ágina)\.?\s*\d+/g, (m, i, f) => add("c_pag", "corregir", "La página se abrevia «p.»", "Una página: p. 15. Varias páginas: pp. 15-17.", i, f));
+  each(/\bp\.\s?\d+\s?[-–]\s?\d+/g, (m, i, f) => add("c_pp", "corregir", "Varias páginas se abrevian «pp.»", "Por ejemplo: pp. 15-17.", i, f));
+  each(new RegExp(`${ANIO}\\s?:\\s?\\d+\\s?\\)`, "g"), (m, i, f) => add("c_pag", "corregir", "La página se abrevia «p.»", "Se escribe (Pérez, 2020, p. 15).", i, f));
+  each(/[“"«]([^”"»“«]{25,})[”"»]\s*\(([^()]*)\)/g, (m, i, f) => {
+    if (!/\d{4}|s\.\s?f\.|n\.\s?d\./.test(m[2])) return;
+    if (!/\bpp?\.?\s?\d|p[áa]rr/i.test(m[2])) add("c_textual", "corregir", "Falta la página de la cita textual", "Toda cita entre comillas lleva la página: (Pérez, 2020, p. 15). Si no tiene páginas: (Pérez, 2020, párr. 4).", f - m[2].length - 2, f);
+  });
+  each(/[“"«]([^”"»“«]{120,})[”"»]/g, (m, i, f) => { if (nPalabras(m[1]) >= REGLAS.palabrasCitaEnBloque) add("c_bloque", "corregir", "Cita textual de 40 palabras o más", "Va en un párrafo aparte, sin comillas y con sangría de 1,27 cm en todo el bloque.", i, f); });
+  each(/[“"«]([^”"»“«]{40,})[”"»]/g, (m, i, f) => {
+    const antes = t.slice(Math.max(0, i - 160), i), desp = t.slice(f, f + 60);
+    if (nPalabras(m[1]) < 8 || nPalabras(m[1]) >= 40 || /^\s*\(/.test(desp) || /\bpp?\.\s?\d/.test(desp)) return;
+    if (new RegExp(`\\(${ANIO}\\)`).test(antes) && !/(titulad|investigaci[oó]n|tesis|art[ií]culo|libro|estudio|trabajo|denominad|informe|obra)[^.]{0,40}$/i.test(antes)) add("c_textual2", "revisar", "¿Es una cita textual? Falta la página", "Si copiaste las palabras del autor, agrega la página al final: (p. 15).", i, f);
+  });
+  each(new RegExp(`\\(${ANIO}\\),\\s+(?:${VERBOS})(?![\\p{L}])`, "gu"), (m, i, f) => {
+    const or = t.slice(0, i).split(/[.;:]\s+(?=[\p{Lu}¿“])/u).pop();
+    if (/(según|para|como|de acuerdo|conforme|a decir|en palabras|citad)\s/i.test(" " + or.trim().slice(0, 200) + " ")) return;
+    add("p_sujeto", "revisar", "Coma entre el autor y el verbo", "No se separa el sujeto de su verbo: Pérez (2020) señala que… Solo lleva coma si hay una aclaración en medio.", i, f);
+  });
+
+  /* --- Puntuación --- */
+  each(/\S( {2,})(?=\S)/g, (m, i, f) => add("p_doble", "corregir", "Hay más de un espacio seguido", "Va un solo espacio entre palabras y después del punto.", i, f + 1));
+  each(/[\p{L}\d)”"»](\s+)[,;:!?)](?!\))/gu, (m, i, f) => add("p_antes", "corregir", "Sobra un espacio antes del signo", "La coma, el punto y los demás signos van pegados a la palabra anterior.", i, f));
+  each(/[\p{L}\d)](\s+)\.(?=\s|$)/gu, (m, i, f) => add("p_antes", "corregir", "Sobra un espacio antes del signo", "La coma, el punto y los demás signos van pegados a la palabra anterior.", i, f));
+  each(/[([¿¡]\s+/g, (m, i, f) => add("p_abre", "corregir", "Sobra un espacio después de abrir", "Después de «(», «[», «¿» o «¡» no va espacio.", i, f));
+  each(/[\p{L}\d)][,;:](?=\p{L})/gu, (m, i, f) => add("p_despues", "corregir", "Falta un espacio después del signo", "Después de coma, punto y coma, dos puntos o punto va un espacio.", i, f + 1));
+  each(/\p{Ll}{2,}\.(?=\p{Lu}\p{L})/gu, (m, i, f) => add("p_despues", "corregir", "Falta un espacio después del signo", "Después de coma, punto y coma, dos puntos o punto va un espacio.", i, f + 1));
+  each(/[\p{L}\d)](?=\((?:\p{L}|\d{4}))/gu, (m, i, f) => add("p_parentesis", "corregir", "Falta un espacio antes del paréntesis", "Se escribe Pérez (2020), con un espacio antes de abrir.", i, f + 2));
+  each(/,,|;;|::|,\.(?!\d)|;\.|\.\s\.(?!\.)|(?<!\.)\.\.(?!\.)|\.{4,}/g, (m, i, f) => add("p_repetido", "corregir", "Signos repetidos", "Va un solo signo. Los puntos suspensivos son exactamente tres.", i, f));
+  each(/([\p{L}\d]+)?([)\]”"»]?)\.\s+(\p{Ll}\p{L}*)/gu, (m, i, f) => {
+    const w = norm(m[1] || "");
+    if (!m[2] && (w.length < 2 || /^(al|etc|ej|cap|pag|pags|vol|num|nro|art|arts|ed|eds|fig|dr|dra|lic|mg|prof|sr|sra|aprox|parr|cm|pp|p|min|max|univ|depto|vs|av|jr)$/.test(w) || /^\d+$/.test(w))) return;
+    add("p_minuscula", "corregir", "Minúscula después del punto", "Después de un punto se empieza con mayúscula. Si la idea continúa, quizá era una coma.", i, f);
+  });
+  { let ab = 0, last = 0; for (let k = 0; k < t.length; k++) { const c = t[k]; if (c === "¿") { ab++; last = k; } if (c === "?") { if (ab) ab--; else add("p_pregunta", "corregir", "Falta abrir la pregunta con «¿»", "En español la pregunta se abre y se cierra: ¿Cuál es…?", Math.max(0, k - 25), k + 1); } } if (ab) add("p_pregunta2", "corregir", "Falta cerrar la pregunta con «?»", "En español la pregunta se abre y se cierra: ¿Cuál es…?", last, Math.min(t.length, last + 25)); }
+  for (const [a, c, nom] of [["(", ")", "paréntesis"], ["[", "]", "corchete"], ["“", "”", "comillas"], ["«", "»", "comillas"]]) {
+    const pila = []; let suelto = -1;
+    for (let k = 0; k < t.length; k++) { if (t[k] === a) pila.push(k); else if (t[k] === c) { if (pila.length) pila.pop(); else if (suelto < 0 && !(c === ")" && /(^|\s)[a-z\d]{1,2}$/i.test(t.slice(0, k)))) suelto = k; } }
+    if (suelto >= 0) add("p_par_" + c, "corregir", `Falta abrir ${nom}`, "Lo que se abre se cierra, y al revés.", Math.max(0, suelto - 12), suelto + 1);
+    if (pila.length) add("p_par_" + a, "corregir", `Falta cerrar ${nom}`, "Lo que se abre se cierra, y al revés.", pila[0], Math.min(t.length, pila[0] + 14));
+  }
+  { const q = [...t.matchAll(/"/g)]; if (q.length % 2) add("p_comillas", "corregir", "Falta abrir o cerrar comillas", "Las comillas siempre van en pareja.", q[q.length - 1].index, q[q.length - 1].index + 1); }
+  each(/(?<![\p{L}\d])(\p{L}{2,})\s+\1(?![\p{L}\d])/giu, (m, i, f) => { if (!/^(xx+|ja|bla)$/i.test(m[1])) add("p_palabra", "corregir", "Palabra repetida", "La misma palabra aparece dos veces seguidas.", i, f); });
+  each(/(?<![\p{L}])\p{L}+cion(?![\p{L}])/giu, (m, i, f) => add("p_tilde", "corregir", "Falta una tilde", "Las palabras terminadas en «-ción» llevan tilde.", i, f));
+  each(/(?<![\p{L}])[\p{L}]+(?![\p{L}])/gu, (m, i, f) => { const w = m[0].toLowerCase(); if (Object.hasOwn(TILDES, w)) add("p_tilde", "corregir", "Falta una tilde", "Revisa la tilde de la palabra marcada.", i, f); });
+  each(/(?<![\p{L}])(xq|pq|xk|tb|tmb)(?![\p{L}])/giu, (m, i, f) => add("p_abrev", "corregir", "Abreviatura informal", "Escribe la palabra completa.", i, f));
+  if (completo && t.trim().length > 60 && !/[.:?!…]["”»)]?\s*$/.test(t.trim())) add("p_final", "corregir", "Falta el punto final", "El párrafo termina en punto, también cuando acaba con una cita entre paréntesis.", Math.max(0, t.trimEnd().length - 14), t.trimEnd().length);
+  { let pos = 0; for (const o of t.split(/(?<=[.?!])\s+(?=[\p{Lu}¿“])/u)) { const i = t.indexOf(o, pos); pos = i + o.length; const n = nPalabras(o); if (n > REGLAS.palabrasOracionLarga) add("p_larga", "revisar", "Oración muy larga", `Tiene más de ${REGLAS.palabrasOracionLarga} palabras. Mira si puedes separarla con un punto.`, i, i + o.length); } }
+  return out.sort((a, b) => a.i - b.i);
+}
+
+/* ============================================================
+   3. REGLAS DE UNA REFERENCIA
+   cursiva: lista de tramos [inicio, fin] en cursiva, o null si
+   no se puede saber.
+   ============================================================ */
+const RE_ANIO_REF = /\((?:(1[5-9]\d\d|2[01]\d\d)([a-z])?(?:,[^)]*)?|s\.\s?f\.|en prensa)\)/i;
+const CIUDADES = "Lima|Bogot[aá]|(?:Ciudad de )?M[eé]xico(?:,? D\\.? ?F\\.?)?|Madrid|Barcelona|Buenos Aires|Santiago(?: de Chile)?|Quito|Caracas|La Paz|Cusco|Arequipa|Trujillo|Medell[ií]n|Cali|Montevideo|Guayaquil|New York|Nueva York|London|Londres|Valencia|Sevilla|Cuenca|La Habana";
+const ORG = /(ministerio|instituto|universidad|organizaci|comisi[oó]n|asociaci|academia|banco|fondo|escuela|congreso|centro|direcci|gobierno|municipalidad|sociedad|consejo|naciones|american|world|editorial)/i;
+
+function partesReferencia(texto) {
+  const m = RE_ANIO_REF.exec(texto); if (!m) return null;
+  const autor = texto.slice(0, m.index), fin = m.index + m[0].length, resto = texto.slice(fin);
+  const org = ORG.test(autor.split(",")[0]) || !/,/.test(autor);
+  const lead = norm(org ? autor.replace(/[.\s]+$/, "") : autor.split(",")[0].replace(/\./g, ""));
+  return { autor, anio: m[1] ? m[1] + (m[2] || "") : "s.f.", iAnio: m.index, fAnio: fin, resto, org, lead };
+}
+function tipoReferencia(t) {
+  if (/tesis|trabajo de (investigaci[oó]n|suficiencia|grado)/i.test(t.replace(RE_ANIO_REF, "")) && /universidad|escuela|pontificia|instituto/i.test(t) && !/revista/i.test(t)) return "tesis";
+  const s = taparEnlaces(t);
+  if (/\d+\s*\(\s*\d+[^)]*\)\s*[,:.]?|\brevista\b.*,\s*\d+|,\s*\d+,\s*\d+\s*[-–]\s*\d+/i.test(s.slice(s.search(RE_ANIO_REF) + 6))) return "articulo";
+  return "otro";
+}
+
+function revisarReferencia(texto, cursiva = null, tipo = null) {
+  const out = [], t = taparEnlaces(texto), L = texto.trimEnd().length;
+  const add = (id, grado, titulo, regla, i, f) => out.push({ id, grado, titulo, regla, i: Math.max(0, i), f: Math.min(texto.length, f) });
+  const each = (re, fn, s = t) => { for (const m of s.matchAll(re)) fn(m, m.index, m.index + m[0].length); };
+  const enCursiva = (a, b) => { if (!cursiva) return 0; let n = 0, tot = 0; for (let k = a; k < b; k++) { if (/\s/.test(texto[k])) continue; tot++; if (cursiva.some(([x, y]) => k >= x && k < y)) n++; } return tot ? n / tot : 0; };
+  const p = partesReferencia(texto), auto = tipoReferencia(texto), clase = tipo || auto;
+  const url = /https?:\/\/\S+|www\.\S+/i.exec(texto);
+
+  each(/&/g, (m, i, f) => { if (!p || i < p.iAnio) add("r_y", "corregir", "Usa «y» antes del último autor, no «&»", "Pérez, J., y Rojas, M. (2020).", i, f); });
+  each(/\bet\.?\s+al\b\.?/gi, (m, i, f) => add("r_etal", "corregir", "En la lista no se usa «et al.»", "En la referencia van todos los autores, hasta 20. «et al.» es solo para las citas.", i, f));
+  if (!p) add("r_anio", "corregir", "Falta el año entre paréntesis", "Después del autor va el año: Pérez, J. (2020). Si no tiene fecha: (s.f.).", 0, Math.min(40, L));
+  else {
+    const A = p.autor, Ai = 0, Af = p.iAnio;
+    if (/^\d/.test(p.anio) && parseInt(p.anio) > new Date().getFullYear()) add("r_futuro", "corregir", "El año todavía no llega", "Revisa el año en la fuente original.", p.iAnio, p.fAnio);
+    if (texto[p.fAnio] !== ".") add("r_punto_anio", "corregir", "Falta el punto después del año", "Pérez, J. (2020). Título…", p.iAnio, p.fAnio + 1);
+    if (A && !/\s$/.test(A)) add("r_esp_anio", "corregir", "Falta un espacio antes del año", "Pérez, J. (2020).", Af - 3, p.iAnio + 2);
+    if (A.trim() && !/[.)\]]\s*$/.test(A)) add("r_punto_autor", "corregir", "Falta el punto después del autor", "El autor termina en punto antes del año: Banco Mundial. (2023).", Ai, Af);
+    if (/^\s*\p{Lu}[\p{L}-]+\s+(?:\p{Lu}\.\s?)+$/u.test(A)) add("r_coma_autor", "corregir", "Falta la coma entre el apellido y la inicial", "Pérez, J. (2020).", Ai, Af);
+    if (/^\s*\p{Lu}\p{Ll}+\.?\s*$/u.test(A)) add("r_inicial", "corregir", "Faltan las iniciales del autor", "Van el apellido y las iniciales: Pérez, J.", Ai, Af);
+    const sigla = A.replace(/[.\s]+$/, "");
+    if (sigla.length > 2 && !/,/.test(sigla) && !ORG.test(sigla)) { const k = p.resto.indexOf(sigla); if (k > 20) add("r_revista_autor", "corregir", "Parece que pusiste la revista como autor", "En un artículo van primero las personas que lo escribieron. La revista va después del título.", Ai, Af); }
+    if (/,/.test(A) && !p.org) {
+      each(/(?<=\p{Ll}),\s(\p{Lu}\p{Ll}{2,})(?=\s*(?:\p{Lu}\.\s?)?(?:,|\.|\(|y\s|&|$))/gu, (m, i, f) => add("r_nombre", "corregir", "El nombre va solo con iniciales", "Pérez, J. A., no «Pérez, Juan Antonio».", i + 2, f), A);
+      each(/\p{Ll}\s\p{Lu}\.?(?=,\s*\p{Lu}?\.)/gu, (m, i, f) => add("r_segundo", "corregir", "El segundo apellido no se abrevia", "Escribe los dos apellidos completos o solo el primero: Pérez Rojas, J. o Pérez, J.", i, f), A);
+      each(/(?<!\p{L})\p{Lu}{4,}(?!\p{L})/gu, (m, i, f) => add("r_mayus", "corregir", "El apellido no va todo en mayúsculas", "Pérez, J., no «PÉREZ, J.».", i, f), A);
+      const na = [...A.matchAll(/\p{Lu}[\p{L}'’ -]+,\s(?:\p{Lu}\.[\s-]?)+/gu)].length;
+      if (na >= 2 && na < 20 && !/(\sy\s|\se\s|&|et\.? al)/i.test(A)) add("r_falta_y", "corregir", "Falta «y» antes del último autor", "Pérez, J., y Rojas, M. (2020).", Ai, Af);
+    }
+    if (/,\s*\.|\.\s*,\s*,/.test(A)) { const k = A.search(/,\s*\.|\.\s*,\s*,/); add("r_signos", "corregir", "Signos repetidos o sueltos", "Revisa la coma y el punto marcados.", k, k + 4); }
+
+    /* Título */
+    const ini = p.fAnio + (/^[.\s]*/.exec(p.resto)[0].length), cuerpo = t.slice(ini);
+    const corte = /[.?!](?=\s|$)|\s\[|\s\((?=Tesis|\d+[^)]*ed)/i.exec(cuerpo.replace(/\b(?:I\.E|N\.[°º]|D\.F|S\.A)\./g, m => "x".repeat(m.length)));
+    const fTit = ini + (corte ? corte.index : cuerpo.length);
+    if (cursiva) {
+      if (clase === "articulo") {
+        const tr = /^[.\s]*\[[^\]]*\]/.exec(t.slice(fTit)), iRev = fTit + (tr ? tr[0].length : 1), v = /\d+\s*\(|,\s*\d+/.exec(t.slice(iRev)), fRev = v ? iRev + v.index : L;
+        if (enCursiva(ini, fTit) > .6) add("r_cur_titulo", "corregir", "En un artículo, el título no va en cursiva", "La cursiva va en el nombre de la revista y el volumen.", ini, fTit);
+        if (enCursiva(iRev, fRev) < .3) add("r_cur_revista", "corregir", "Falta la cursiva en el nombre de la revista", "La cursiva va en el nombre de la revista y el volumen.", iRev, fRev);
+        else { const vv = /(\d+)\s*\(\s*\d/.exec(t.slice(fTit)); if (vv && enCursiva(fTit + vv.index, fTit + vv.index + vv[1].length) < .5) add("r_cur_vol", "revisar", "El volumen también va en cursiva", "Revista, 12(3), 45-60: el 12 va en cursiva y el (3) no.", fTit + vv.index, fTit + vv.index + vv[1].length); }
+      } else if (enCursiva(ini, fTit) < .5) add("r_cursiva", "corregir", "Falta la cursiva en el título", "En libros, tesis, informes y páginas web, el título va en cursiva.", ini, fTit);
+    }
+    if (!url && t.slice(fTit).replace(/[\s.]/g, "").length < 3) add("r_fuente", "revisar", "Falta decir dónde se publicó", "Después del título va la editorial, la universidad o el enlace.", fTit - 20, L);
+    if (tipo === "articulo" && auto !== "articulo") add("r_art_datos", "corregir", "Faltan los datos de la revista", "Después del título: Revista, volumen(número), páginas.", fTit, L);
+    if (tipo === "web" && !url) add("r_web_url", "corregir", "Falta el enlace", "La página web termina con su dirección completa, que empieza con https://", L - 15, L);
+    const mt = /tesis de |tesis doctoral|trabajo de/i.exec(t.slice(p.fAnio)), iT = mt ? p.fAnio + mt.index : fTit;
+    if (tipo === "tesis" && !/\[[^\]]*(tesis|trabajo)/i.test(t)) add("r_tesis", "corregir", "El tipo de tesis va entre corchetes con la universidad", "Título en cursiva [Tesis de licenciatura, Nombre de la Universidad].", iT, mt ? iT + 24 : L);
+  }
+
+  /* Tesis */
+  if (tipo !== "tesis" && auto === "tesis" || tipo === "tesis") each(/tesis (?:de |para |doctoral|profesional)[^\].,)]*/gi, (m, i, f) => {
+    const antes = t.lastIndexOf("[", i), cierra = t.lastIndexOf("]", i);
+    if (!(antes > cierra)) { if (p && i > p.fAnio && !out.some(o => o.id === "r_tesis")) add("r_tesis", "corregir", "El tipo de tesis va entre corchetes con la universidad", "Título en cursiva [Tesis de licenciatura, Nombre de la Universidad].", i, f); }
+    else if (!/^[^\]]*,/.test(t.slice(i))) add("r_tesis_uni", "corregir", "Falta la universidad dentro de los corchetes", "[Tesis de licenciatura, Nombre de la Universidad].", i, f);
+    if (/pregrado/i.test(m[0])) add("r_pregrado", "corregir", "Escribe «Tesis de licenciatura»", "No se usa «tesis de pregrado». Van «licenciatura», «maestría» o «doctorado», según el grado.", i, f);
+  });
+
+  /* Enlaces */
+  each(/\b(recuperado|disponible|extra[ií]do|obtenido)\s+(de|en|desde)\b:?/gi, (m, i, f) => add("r_recuperado", "corregir", "Ya no se escribe «Recuperado de»", "En APA 7 va solo el enlace.", i, f));
+  each(/\bdoi\s*:?\s*(?=10\.|x)/gi, (m, i, f) => { if (!/doi\.org\/$/i.test(texto.slice(0, f))) add("r_doi", "corregir", "El DOI va como enlace", "https://doi.org/10.xxxx/xxxx, sin «DOI:» delante.", i, f + 8); }, texto.replace(/https?:\/\/\S+/gi, m => " ".repeat(m.length)));
+  each(/https?:\/\/dx\.doi\.org/gi, (m, i, f) => add("r_doi", "corregir", "El DOI va como enlace", "La forma actual es https://doi.org/…, sin «dx.».", i, f), texto);
+  if (url) {
+    const u = url[0], i = url.index;
+    if (/[.,;]$/.test(u)) add("r_url_punto", "corregir", "El enlace no lleva punto al final", "La referencia termina en el enlace, sin punto.", i + u.length - 6, i + u.length);
+    if (u.length > REGLAS.largoEnlace && !/doi\.org/i.test(u)) add("r_url_larga", "revisar", "Enlace muy largo", "La guía pide acortar los enlaces largos con un acortador. Comprueba que el enlace corto abra.", i, i + u.length);
+  } else if (!/[.\]]\s*$/.test(texto) && !/\bdoi\b/i.test(texto)) add("r_final", "corregir", "Falta el punto final", "Si no hay enlace, la referencia termina en punto.", L - 12, L);
+
+  /* Volumen, edición, ciudad y signos */
+  if (clase === "articulo") {
+    each(/\d+\s+\(\d+[^)]*\)/g, (m, i, f) => { if (p && i > p.fAnio) add("r_vol_esp", "corregir", "El número va pegado al volumen", "Revista, 5(6), 39-41.", i, f); });
+    each(/\)\s*:\s*(?=e?\d)/g, (m, i, f) => add("r_dospuntos", "corregir", "Las páginas van después de una coma", "Revista, 5(6), 39-41, no 5(6): 39-41.", i, f + 3));
+    each(/\b(vol|n[uú]m|nro|n[°º]|p[áa]gs?|pp)\.?\s*\d+/gi, (m, i, f) => { if (p && i > p.fAnio) add("r_vol_palabra", "revisar", "Volumen, número y páginas van solo con cifras", "Revista, 5(6), 39-41, sin «Vol.», «N.°» ni «pp.».", i, f); });
+  }
+  each(/\d+\s*(?:th|st|nd|rd)\s*ed\b\.?|\(\s*\d+\s*[°º]?\.?[ªa°º]?\s*ed(?:ici[oó]n)?\.?\s*\)|\d+\s*(?:da|ra|ta|va)\.?\s*(?:ed\b\.?|edici[oó]n)/gi, (m, i, f) => { if (!/^\(\d+\.\s?[ªa]\s?ed\.\)$/.test(m[0])) add("r_edicion", "corregir", "La edición está mal escrita", "Va entre paréntesis después del título: Título del libro (3.ª ed.).", i, f); });
+  each(/\.\s*\(\d+[^)]{0,8}ed/gi, (m, i, f) => add("r_edicion2", "corregir", "Sobra el punto antes de la edición", "La edición va pegada al título, sin punto en medio: Título del libro (3.ª ed.).", i, f));
+  each(new RegExp(`(?:[.)]\\s+)(${CIUDADES})(?:,\\s[\\p{L} ]{3,20})?\\s?:\\s`, "gu"), (m, i, f) => add("r_ciudad", "corregir", "La ciudad ya no se escribe", "En APA 7 va solo la editorial: Título. Editorial.", i + 2, f));
+  each(/(?<!\.)\.\.(?!\.)|\.\s+\.|,,|\.,\s*\d+(?:th|ª)|,\s*,/g, (m, i, f) => { if (!out.some(o => o.id === "r_signos" && Math.abs(o.i - i) < 5)) add("r_signos", "corregir", "Signos repetidos o sueltos", "Revisa los signos marcados.", i, f); });
+  each(/\S( {2,})(?=\S)/g, (m, i, f) => add("p_doble", "corregir", "Hay más de un espacio seguido", "Va un solo espacio.", i, f + 1));
+  return out.sort((a, b) => a.i - b.i);
+}
+
+/* ============================================================
+   4. LECTURA DEL ARCHIVO WORD (.docx)
+   Todo ocurre en este navegador. No se envía nada.
+   ============================================================ */
+const W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+const R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+const kids = (e, n) => e ? [...e.children].filter(c => c.namespaceURI === W && (!n || c.localName === n)) : [];
+const kid = (e, n) => kids(e, n)[0];
+const at = (e, n) => e ? (e.getAttributeNS(W, n) || e.getAttribute("w:" + n)) : null;
+const num = v => v === null || v === "" || isNaN(v) ? undefined : Number(v);
+const onoff = e => e ? !["0", "false", "off"].includes(at(e, "val")) : undefined;
+class ErrorArchivo extends Error {}
+
+async function abrirZip(buf) {
+  const d = new DataView(buf), u8 = new Uint8Array(buf); let p = buf.byteLength - 22;
+  while (p >= 0 && d.getUint32(p, true) !== 0x06054b50) p--;
+  if (p < 0) throw new ErrorArchivo("zip");
+  const n = d.getUint16(p + 10, true); let o = d.getUint32(p + 16, true); const m = new Map();
+  for (let k = 0; k < n; k++) {
+    if (d.getUint32(o, true) !== 0x02014b50) break;
+    const met = d.getUint16(o + 10, true), cs = d.getUint32(o + 20, true), nl = d.getUint16(o + 28, true), xl = d.getUint16(o + 30, true), cl = d.getUint16(o + 32, true), lo = d.getUint32(o + 42, true);
+    m.set(new TextDecoder().decode(u8.subarray(o + 46, o + 46 + nl)), { met, cs, lo }); o += 46 + nl + xl + cl;
+  }
+  return async nombre => {
+    const e = m.get(nombre); if (!e) return null;
+    const s = e.lo + 30 + d.getUint16(e.lo + 26, true) + d.getUint16(e.lo + 28, true), data = u8.subarray(s, s + e.cs);
+    const txt = e.met === 0 ? new TextDecoder().decode(data) : await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text();
+    const x = new DOMParser().parseFromString(txt, "application/xml");
+    if (x.querySelector("parsererror")) throw new ErrorArchivo("xml");
+    return x.documentElement;
+  };
+}
+
+function leerPPr(e) {
+  const o = {}; if (!e) return o;
+  const sp = kid(e, "spacing"), ind = kid(e, "ind"), np = kid(e, "numPr");
+  if (kid(e, "jc")) o.jc = at(kid(e, "jc"), "val");
+  if (sp) { const a = num(at(sp, "before")), b = num(at(sp, "after")), l = num(at(sp, "line")); if (a !== undefined) o.antes = a / 20; if (b !== undefined) o.despues = b / 20; if (l !== undefined) { o.linea = l; o.regla = at(sp, "lineRule") || "auto"; } }
+  if (ind) { const l = num(at(ind, "left") ?? at(ind, "start")), f = num(at(ind, "firstLine")), h = num(at(ind, "hanging")); if (l !== undefined) o.izq = l / 567; if (h !== undefined) o.primera = -h / 567; else if (f !== undefined) o.primera = f / 567; }
+  if (np) { const id = at(kid(np, "numId"), "val"), lv = at(kid(np, "ilvl"), "val"); if (id !== null) o.numId = id; if (lv !== null) o.ilvl = Number(lv); }
+  if (kid(e, "outlineLvl")) o.nivel = Number(at(kid(e, "outlineLvl"), "val"));
+  if (kid(e, "pageBreakBefore")) o.salto = onoff(kid(e, "pageBreakBefore"));
+  if (kid(e, "contextualSpacing")) o.contextual = onoff(kid(e, "contextualSpacing"));
+  return o;
+}
+function leerRPr(e, tema) {
+  const o = {}; if (!e) return o;
+  const f = kid(e, "rFonts");
+  if (f) { const th = at(f, "asciiTheme") || at(f, "hAnsiTheme"); o.letra = th ? tema[/major/i.test(th) ? "major" : "minor"] : (at(f, "ascii") || at(f, "hAnsi") || undefined); if (!o.letra) delete o.letra; }
+  const sz = num(at(kid(e, "sz"), "val")); if (sz) o.tam = sz / 2;
+  for (const [t, k] of [["b", "b"], ["i", "i"], ["caps", "caps"], ["smallCaps", "versalitas"], ["strike", "tachado"], ["vanish", "oculto"]]) { const v = onoff(kid(e, t)); if (v !== undefined) o[k] = v; }
+  if (kid(e, "color")) o.color = at(kid(e, "color"), "val");
+  if (kid(e, "highlight")) o.resaltado = at(kid(e, "highlight"), "val");
+  if (kid(e, "vertAlign")) o.vert = at(kid(e, "vertAlign"), "val");
+  return o;
+}
+const romano = n => [[1000,"M"],[900,"CM"],[500,"D"],[400,"CD"],[100,"C"],[90,"XC"],[50,"L"],[40,"XL"],[10,"X"],[9,"IX"],[5,"V"],[4,"IV"],[1,"I"]].reduce((s, [v, r]) => { while (n >= v) { s += r; n -= v; } return s; }, "");
+const formatoNum = (n, f) => f === "upperRoman" ? romano(n) : f === "lowerRoman" ? romano(n).toLowerCase() : f === "upperLetter" ? String.fromCharCode(64 + n) : f === "lowerLetter" ? String.fromCharCode(96 + n) : f === "bullet" || f === "none" ? "" : String(n);
+
+async function leerDocx(buf) {
+  const leer = await abrirZip(buf), doc = await leer("word/document.xml");
+  if (!doc) throw new ErrorArchivo("nodoc");
+  const [sty, numx, rels, th] = await Promise.all(["word/styles.xml", "word/numbering.xml", "word/_rels/document.xml.rels", "word/theme/theme1.xml"].map(leer));
+  const tema = { major: "Calibri Light", minor: "Calibri" };
+  if (th) for (const k of ["major", "minor"]) { const f = th.getElementsByTagNameNS("*", k + "Font")[0], l = f && f.getElementsByTagNameNS("*", "latin")[0]; if (l) tema[k] = l.getAttribute("typeface") || tema[k]; }
+
+  /* Estilos */
+  const est = {}; let defP = null, baseP = {}, baseR = {};
+  if (sty) {
+    const dd = kid(sty, "docDefaults"); baseP = leerPPr(kid(kid(dd, "pPrDefault"), "pPr")); baseR = leerRPr(kid(kid(dd, "rPrDefault"), "rPr"), tema);
+    for (const s of kids(sty, "style")) { const id = at(s, "styleId"); est[id] = { nombre: at(kid(s, "name"), "val") || id, base: at(kid(s, "basedOn"), "val"), p: leerPPr(kid(s, "pPr")), r: leerRPr(kid(s, "rPr"), tema) }; if (at(s, "type") === "paragraph" && ["1", "true"].includes(at(s, "default"))) defP = id; }
+  }
+  const memo = {};
+  const cadena = (id, k) => { const key = id + k; if (memo[key]) return memo[key]; const v = []; let x = id; while (est[x] && !v.includes(x)) { v.unshift(x); x = est[x].base; } return memo[key] = Object.assign({}, ...v.map(i => est[i][k])); };
+
+  /* Numeración automática */
+  const abs = {}, nums = {};
+  if (numx) {
+    for (const a of kids(numx, "abstractNum")) { const l = {}; for (const v of kids(a, "lvl")) l[at(v, "ilvl")] = { ini: num(at(kid(v, "start"), "val")) ?? 1, fmt: at(kid(v, "numFmt"), "val"), txt: at(kid(v, "lvlText"), "val") || "", p: leerPPr(kid(v, "pPr")) }; abs[at(a, "abstractNumId")] = l; }
+    for (const n of kids(numx, "num")) { const ov = {}; for (const o of kids(n, "lvlOverride")) { const s = num(at(kid(o, "startOverride"), "val")); if (s !== undefined) ov[at(o, "ilvl")] = s; } nums[at(n, "numId")] = { abs: at(kid(n, "abstractNumId"), "val"), ov }; }
+  }
+  const cont = {}, usados = new Set();
+  const etiqueta = (id, lv) => {
+    const n = nums[id]; if (!n || !abs[n.abs] || !abs[n.abs][lv]) return null;
+    const c = cont[n.abs] ||= {}, L = abs[n.abs];
+    if (!usados.has(id)) { usados.add(id); for (const k in n.ov) delete c[k]; }
+    for (let k = 0; k < lv; k++) if (c[k] === undefined && L[k]) c[k] = n.ov[k] ?? L[k].ini;
+    c[lv] = c[lv] === undefined ? (n.ov[lv] ?? L[lv].ini) : c[lv] + 1;
+    for (const k in c) if (Number(k) > lv) delete c[k];
+    return { fmt: L[lv].fmt, txt: L[lv].txt.replace(/%(\d)/g, (_, k) => L[k - 1] ? formatoNum(c[k - 1] ?? L[k - 1].ini, L[k - 1].fmt) : ""), p: L[lv].p };
+  };
+
+  /* Encabezados y pies */
+  const destino = {}; if (rels) for (const r of rels.children) destino[r.getAttribute("Id")] = r.getAttribute("Target");
+  const cache = {};
+  const infoCab = async id => {
+    if (cache[id]) return cache[id];
+    const x = await leer("word/" + (destino[id] || "").replace(/^\/?word\//, "")); const o = { pagina: false, jc: null, flota: false };
+    if (x) for (const p of x.getElementsByTagNameNS(W, "p")) {
+      const ins = [...p.getElementsByTagNameNS(W, "instrText")].map(e => e.textContent).join("") + [...p.getElementsByTagNameNS(W, "fldSimple")].map(e => at(e, "instr")).join("");
+      if (/\bPAGE\b/.test(ins)) { const ppr = kid(p, "pPr"); const pr = { ...cadena(at(kid(ppr, "pStyle"), "val") || defP, "p"), ...leerPPr(ppr) }; o.pagina = true; o.jc = pr.jc || "left"; o.flota = !!kid(ppr, "framePr") || p.getElementsByTagNameNS(W, "tab").length > 0 || p.getElementsByTagNameNS(W, "ptab").length > 0 || !!p.closest("*|txbxContent"); }
+    }
+    return cache[id] = o;
+  };
+
+  const parrafos = [], tablas = [], secciones = [];
+  let pag = 1, hayPag = doc.getElementsByTagNameNS(W, "lastRenderedPageBreak").length > 0, toc = 0, hayIndice = false; const pila = [];
+
+  function parrafo(e, ctx) {
+    const ppr = kid(e, "pPr"), sid = at(kid(ppr, "pStyle"), "val") || defP, dir = leerPPr(ppr), sp = cadena(sid, "p");
+    const numId = dir.numId ?? sp.numId, lv = dir.ilvl ?? sp.ilvl ?? 0;
+    const rBase = { ...baseR, ...cadena(sid, "r") };
+    const o = { tramos: [], texto: "", estilo: est[sid]?.nombre || "", nivelEstilo: undefined, celda: ctx.celda, tabla: ctx.tabla, toc: ctx.toc || toc > 0, imagen: false, salto: false, pag, sec: secciones.length };
+    let vis = false;
+    const walk = (n, link) => {
+      for (const c of n.children) {
+        const t = c.localName;
+        if (c.namespaceURI !== W) { if (t === "AlternateContent") o.imagen = true; else if (t === "oMath" || t === "oMathPara") o.formula = true; continue; }
+        if (["del", "moveFrom", "pPr"].includes(t)) continue;
+        if (t === "r") {
+          const rp = kid(c, "rPr"), pr = { ...rBase, ...cadena(at(kid(rp, "rStyle"), "val"), "r"), ...leerRPr(rp, tema) }; let s = "";
+          for (const q of c.children) {
+            const k = q.localName;
+            if (k === "t") s += q.textContent; else if (k === "tab" || k === "ptab") s += "\t"; else if (k === "noBreakHyphen") s += "-";
+            else if (k === "br" || k === "cr") { if (at(q, "type") === "page") o.salto = true; else s += "\n"; }
+            else if (k === "lastRenderedPageBreak") { pag++; if (!vis && !s.trim()) o.pag = pag; }
+            else if (["drawing", "pict", "object", "AlternateContent"].includes(k)) o.imagen = true;
+            else if (k === "instrText") { if (pila.length) pila[pila.length - 1].t += q.textContent; }
+            else if (k === "fldChar") { const f = at(q, "fldCharType"); if (f === "begin") pila.push({ t: "", toc: false }); else if (f === "separate" && pila.length) { const z = pila[pila.length - 1]; if (/^\s*TOC\b/.test(z.t)) { z.toc = true; toc++; if (!/\\c\b/.test(z.t)) hayIndice = true; o.toc = true; } } else if (f === "end") { const z = pila.pop(); if (z && z.toc) toc--; } }
+          }
+          if (s && !pr.oculto) { if (s.trim()) vis = true; o.tramos.push({ s, i: o.texto.length, pr, link }); o.texto += s; }
+        } else if (t === "fldSimple") { if (/^\s*TOC\b/.test(at(c, "instr") || "")) { hayIndice = true; o.toc = true; } walk(c, link); }
+        else if (t === "hyperlink") walk(c, true);
+        else if (t === "sdt") walk(kid(c, "sdtContent") || c, link);
+        else if (["ins", "smartTag", "moveTo", "customXml", "sdtContent"].includes(t)) walk(c, link);
+      }
+    };
+    const et = numId && numId !== "0" ? etiqueta(numId, lv) : null;
+    walk(e, false);
+    if (/^(toc|tdc|table of figures|tabla de ilustraciones)\b/i.test(o.estilo) && !/heading/i.test(o.estilo)) o.toc = true;
+    const np = et ? et.p : {};
+    o.p = dir.numId !== undefined ? { ...baseP, ...sp, ...np, ...dir } : { ...baseP, ...np, ...sp, ...dir };
+    o.lista = et; o.num = et && et.fmt !== "bullet" ? et.txt : "";
+    o.nivelEstilo = o.p.nivel !== undefined && o.p.nivel < 9 ? o.p.nivel + 1 : undefined;
+    o.idx = parrafos.length; parrafos.push(o);
+    const sec = kid(ppr, "sectPr"); if (sec) secciones.push(sec);
+    return o;
+  }
+  function bloque(cont_, ctx) {
+    for (const c of cont_.children) {
+      if (c.namespaceURI !== W) continue; const t = c.localName;
+      if (t === "p") parrafo(c, ctx);
+      else if (t === "tbl") {
+        const T = ctx.tabla ?? { ini: parrafos.length, filas: kids(c, "tr").length, sec: secciones.length };
+        for (const tr of kids(c, "tr")) for (const tc of [...kids(tr, "tc"), ...kids(tr, "sdt").flatMap(s => kids(kid(s, "sdtContent"), "tc"))]) bloque(tc, { ...ctx, celda: true, tabla: T });
+        if (!ctx.tabla) { T.fin = parrafos.length; tablas.push(T); }
+      } else if (t === "sdt") { const g = kid(kid(kid(c, "sdtPr"), "docPartObj"), "docPartGallery"); bloque(kid(c, "sdtContent") || c, { ...ctx, toc: ctx.toc || /table of contents/i.test(at(g, "val") || "") }); }
+      else if (["ins", "customXml", "moveTo"].includes(t)) bloque(c, ctx);
+      else if (t === "sectPr") secciones.push(c);
+    }
+  }
+  bloque(kid(doc, "body"), { celda: false, toc: false });
+
+  /* Secciones: lo que falta se hereda de la anterior */
+  const secs = []; let cab = {}, pie = {};
+  for (const s of secciones) {
+    const z = kid(s, "pgSz"), m = kid(s, "pgMar"), pn = kid(s, "pgNumType"); cab = { ...cab }; pie = { ...pie };
+    for (const h of kids(s, "headerReference")) cab[at(h, "type")] = await infoCab(h.getAttributeNS(R, "id"));
+    for (const h of kids(s, "footerReference")) pie[at(h, "type")] = await infoCab(h.getAttributeNS(R, "id"));
+    secs.push({ ancho: num(at(z, "w")) / 567, alto: num(at(z, "h")) / 567, margen: Object.fromEntries(["top", "bottom", "left", "right"].map(k => [k, Math.abs(num(at(m, k))) / 567])), primeraDistinta: !!onoff(kid(s, "titlePg")), fmt: at(pn, "fmt") || "decimal", inicio: num(at(pn, "start")), cab, pie });
+  }
+  return { parrafos, tablas, secciones: secs, hayPag, hayIndice };
+}
+
+/* ============================================================
+   5. REVISIÓN DEL DOCUMENTO COMPLETO
+   ============================================================ */
+const AREAS = ["Carátula", "Página y numeración", "Estructura", "Títulos", "Texto", "Puntuación", "Tablas y figuras", "Citas", "Referencias"];
+const cm = v => (Math.round(v * 100) / 100).toString().replace(".", ",") + " cm";
+const cerca = (a, b, t) => Math.abs((a ?? 0) - b) <= t;
+const negrita = p => { const r = p.tramos.filter(t => t.s.trim()); return r.length > 0 && r.every(t => t.pr.b); };
+const cursivaDe = p => { const r = p.tramos.filter(t => /[\p{L}]/u.test(t.s)); return r.length > 0 && r.every(t => t.pr.i); };
+const enMayus = p => { const l = p.texto.replace(/[^\p{L}]/gu, ""); if (l.length < 4) return false; return l === l.toUpperCase() || p.tramos.filter(t => /\p{L}/u.test(t.s)).every(t => t.pr.caps || t.pr.versalitas); };
+const inicioLinea = p => (p.p.izq ?? 0) + (p.p.primera ?? 0);
+const interlineado = p => !p.p.linea ? 1 : p.p.regla === "auto" ? p.p.linea / 240 : null;
+
+const RE_CAP = /^\s*cap[ií]tulo\s+([ivx]+)\b/i, RE_NUM = /^\s*(\d+(?:\.\d+){1,4})\.?[\s\t]+(?=\S)/;
+const SUBTIT = /^(problemas? (general|especificos?)|preguntas? (general|especificas?)|objetivos? (general|especificos?)|hipotesis (general|especificas?|nula)|antecedentes (inter)?nacionales|justificacion (teorica|practica|metodologica|social)|poblacion|muestra|recursos (humanos|materiales)|presupuesto|financiamiento|ficha tecnica|descripcion del instrumento|validez( y confiabilidad)?)\W*$/;
+
+function revisarDocumento(doc) {
+  const H = new Map(), P = doc.parrafos;
+  const nota = (id, area, grado, titulo, regla, lugar) => { let h = H.get(id); if (!h) H.set(id, h = { id, area, grado, titulo, regla, lugares: [] }); if (lugar) h.lugares.push(lugar); return h; };
+  const en = (p, i, f, extra) => ({ p, i, f, extra });
+
+  /* ---------- Partes del documento ---------- */
+  const vivo = p => p.texto.trim() && !p.toc;
+  let iCap = P.findIndex(p => vivo(p) && !p.celda && (RE_CAP.test(p.texto) || RE_CAP.test(p.num) || /^i\. (planteamiento|introduccion)/.test(norm(p.num + " " + p.texto))));
+  if (iCap < 0) iCap = P.findIndex(p => vivo(p) && p.nivelEstilo === 1 && !/^(indice|contenido|dedicatoria|agradecimiento)/.test(norm(p.texto)));
+  const sinCap = iCap < 0; if (sinCap) iCap = 0;
+  let iIndice = P.findIndex((p, k) => k < (sinCap ? P.length : iCap) && (p.toc || /^(indice|tabla de contenidos?|contenido)\b/.test(norm(p.texto))));
+  let finCar = P.findIndex((p, k) => k > 3 && k < iCap && (p.salto || p.p.salto || p.sec > 0));
+  const lim = [iIndice, finCar, iCap].filter(k => k > 0); const iFinCar = lim.length ? Math.min(...lim) : 0;
+  const iRef = P.findIndex((p, k) => k >= iCap && vivo(p) && !p.celda && /^(\d+\.? )?(referencias|bibliografia)( bibliograficas)?\W*$/.test(norm(p.texto)));
+  let iApe = P.findIndex((p, k) => k > Math.max(iRef, iCap) && vivo(p) && !p.celda && /^(apendice|anexo)s?\b/.test(norm(p.texto)));
+  if (iApe < 0) iApe = P.length;
+  const iUltCap = P.reduce((a, p, k) => k >= iCap && vivo(p) && !p.celda && RE_CAP.test(p.num + " " + p.texto) ? k : a, iCap);
+
+  /* ---------- Títulos ---------- */
+  const tit = [];
+  P.forEach((p, k) => {
+    if (k < iCap || !vivo(p) || p.celda) return; const tx = p.texto.trim(), n = norm(tx); if (tx.length > 200) return;
+    let nivel, clave = null, manual = false; const mm = RE_NUM.exec(p.texto), ma = /^\s*(\d+(?:\.\d+){1,4})\.?\s*$/.exec(p.num || "");
+    const corto = tx.length < 150 && !/[.;,]$/.test(tx.replace(/\.$/, "")), destacado = negrita(p) || p.nivelEstilo;
+    if (RE_CAP.test(tx) && (destacado || p.p.jc === "center")) { nivel = 1; clave = "cap"; }
+    else if (RE_CAP.test(p.num || "")) { nivel = 1; clave = "cap"; }
+    else if (k === iRef) { nivel = 1; clave = "ref"; }
+    else if (/^(apendice|anexo)s?\b/.test(n) && destacado) { nivel = 1; clave = "ape"; }
+    else if (mm && destacado && corto) { nivel = mm[1].split(".").length; clave = mm[1]; manual = true; }
+    else if (ma && destacado) { nivel = ma[1].split(".").length; clave = ma[1]; }
+    else if (p.nivelEstilo && p.nivelEstilo <= 5) { nivel = p.nivelEstilo; clave = nivel === 1 ? "suelto" : null; }
+    else if (negrita(p) && SUBTIT.test(n)) { nivel = 3; }
+    else return;
+    if (k > iRef && iRef > 0 && clave !== "ape" && clave !== "cap" && nivel > 1) return;
+    p.titulo = true; tit.push({ p, k, nivel, clave, manual, limpio: norm(tx.replace(RE_NUM, "")).replace(/^\d+(\.\d+)*\.?\s*/, "") });
+  });
+  /* ubicación legible de cada párrafo */
+  { let act = "Carátula", j = 0; P.forEach((p, k) => { if (k === iFinCar && iFinCar) act = "Índice"; if (j < tit.length && tit[j].k === k) { const T = tit[j++]; act = ((T.clave && /^\d/.test(T.clave) && !T.manual ? T.clave + " " : "") + p.texto.trim()).slice(0, 70); } p.donde = act; }); }
+
+  /* ---------- Carátula ---------- */
+  if (iFinCar > 2) {
+    const C = P.slice(0, iFinCar).filter(p => p.texto.trim() && !p.celda), N = C.map(p => norm(p.texto)), todo = N.join(" \n ");
+    const a = N.findIndex(s => /^plan de (tesis|trabajo)/.test(s)), b = N.findIndex(s => /^para optar/.test(s));
+    if (a < 0) nota("k_plan", "Carátula", "corregir", "Falta «Plan de tesis» en la carátula", "Va debajo del nombre de la institución y la carrera.");
+    if (a >= 0 && b > a + 1) {
+      const T = C.slice(a + 1, b), tx = T.map(p => p.texto.trim()).join(" ").replace(/\s+/g, " "), n = nPalabras(tx), [mn, mx] = REGLAS.palabrasTitulo;
+      if (n > mx || n < mn) nota("k_largo", "Carátula", "corregir", `El título de la tesis tiene ${n} palabras`, `Debe tener entre ${mn} y ${mx} palabras.`, en(T[0]));
+      if (/^[“"«'].*[”"»']$/.test(tx)) nota("k_comillas", "Carátula", "corregir", "El título de la tesis va sin comillas", "Escríbelo sin comillas y sin punto final.", en(T[0]));
+      if (/\.$/.test(tx)) nota("k_punto", "Carátula", "corregir", "El título de la tesis va sin punto final", "Escríbelo sin comillas y sin punto final.", en(T[T.length - 1]));
+      if (/(?:\p{Lu}\.\s?){2,}/u.test(tx)) nota("k_abrev", "Carátula", "corregir", "El título de la tesis tiene una abreviatura", "Escribe las palabras completas: Institución Educativa, no I. E.", en(T[0]));
+      if (/\b20\d\d\b/.test(tx)) nota("k_anio", "Carátula", "revisar", "El título de la tesis incluye el año", "En las investigaciones cuantitativas el título no lleva el lugar ni el año.", en(T[0]));
+      if (T.some(enMayus)) nota("k_mayus", "Carátula", "corregir", "El título de la tesis está todo en mayúsculas", "Usa mayúscula solo donde corresponde por ortografía.", en(T[0]));
+      const mal = [...new Set(T.flatMap(p => p.tramos.filter(r => r.s.trim() && r.pr.tam !== REGLAS.tamanoTituloCaratula).map(r => r.pr.tam || 10)))];
+      if (mal.length) nota("k_tam", "Carátula", "corregir", `El título de la tesis debe ir en tamaño ${REGLAS.tamanoTituloCaratula}`, `Ahora está en ${mal.join(" y ")}.`, en(T[0]));
+    }
+    C.forEach((p, k) => {
+      if (k > a && k < b) return; if (enMayus(p) && !/orcid/i.test(p.texto)) nota("k_mayus2", "Carátula", "corregir", "Hay líneas de la carátula en mayúsculas", "Mayúscula solo al inicio: Plan de tesis, Autor, Asesora.", en(p));
+      if (/^direccion academica/.test(N[k])) nota("k_dir", "Carátula", "corregir", "Quita «Dirección Académica»", "La carátula de la guía 2026 lleva solo la institución y la carrera.", en(p));
+    });
+    if (b < 0) nota("k_optar", "Carátula", "corregir", "Falta la línea «Para optar…»", "Para optar el Título Profesional de Licenciado en […], especialidad Folklore, mención […].");
+    else if (!/licenciad[oa] en [^,.]+, especialidad (de )?folklore, mencion (en )?\S+/.test(N.slice(b, b + 2).join(" ")) && !/segunda especialidad|bachiller/.test(todo)) nota("k_optar2", "Carátula", "revisar", "Compara la línea «Para optar…» con la guía", "Para optar el Título Profesional de Licenciado en […], especialidad Folklore, mención […]. Se separa con comas.", en(C[b]));
+    if (!/\bautora?\b/.test(todo)) nota("k_autor", "Carátula", "corregir", "Falta «Autor» o «Autora»", "Va antes del nombre del estudiante.");
+    if (!/\basesora?\b/.test(todo)) nota("k_asesor", "Carátula", "corregir", "Falta «Asesor» o «Asesora»", "Va antes del grado y el nombre del docente.");
+    if (!/orcid|0000 000/.test(todo)) nota("k_orcid", "Carátula", "revisar", "Falta el ORCID del asesor o la asesora", "La guía lo pide debajo del nombre.");
+    const li = C.find(p => /^lima\b/.test(norm(p.texto))); if (li && !/^Lima, Perú\.?$/.test(li.texto.trim())) nota("k_lima", "Carátula", "corregir", "El lugar se escribe «Lima, Perú»", "Con coma y con tilde.", en(li));
+    const cf = C.filter(p => p.tramos.some(r => r.s.trim() && r.pr.letra !== REGLAS.letra)); if (cf.length) cf.forEach(p => nota("k_letra", "Carátula", "corregir", `La carátula no está toda en ${REGLAS.letra}`, "Todo el documento usa el mismo tipo de letra.", en(p)));
+  }
+
+  /* ---------- Página ---------- */
+  const S = doc.secciones, nomSec = k => S.length > 1 ? `Sección ${k + 1} de Word` : "Todo el documento";
+  S.forEach((s, k) => {
+    const [x, y] = [Math.min(s.ancho, s.alto), Math.max(s.ancho, s.alto)];
+    if (!cerca(x, 21, .1) || !cerca(y, 29.7, .1)) nota("g_papel", "Página y numeración", "corregir", "El papel no es A4", "Cámbialo en Disposición > Tamaño > A4 (21 × 29,7 cm).", { txt: nomSec(k), extra: `${cm(x)} × ${cm(y)}` });
+    const nom = { top: "superior", bottom: "inferior", left: "izquierdo", right: "derecho" }, mal = Object.keys(nom).filter(m => !cerca(s.margen[m], REGLAS.margen, REGLAS.toleranciaMargen));
+    if (mal.length) nota("g_margen", "Página y numeración", "corregir", "Los márgenes no son de 2,54 cm", "Van 2,54 cm en los cuatro lados: Disposición > Márgenes > Normal. Aplícalo a todo el documento.", { txt: nomSec(k), extra: mal.map(m => `${nom[m]} ${cm(s.margen[m])}`).join(", ") });
+  });
+  const tiene = (s, w) => Object.entries(s[w]).some(([t, v]) => v.pagina && (t !== "first" || s.primeraDistinta));
+  if (S.length) {
+    const arriba = S.some(s => tiene(s, "cab")), abajo = S.some(s => tiene(s, "pie"));
+    if (!arriba && !abajo) nota("g_num", "Página y numeración", "corregir", "Faltan los números de página", "Van arriba a la derecha, con Insertar > Número de página.");
+    else if (!arriba || abajo) nota("g_pie", "Página y numeración", "corregir", "El número de página va arriba, no al pie", "La guía lo pide en la esquina superior derecha.");
+    if (arriba && S.some(s => Object.values(s.cab).some(v => v.pagina && !v.flota && !["right", "end"].includes(v.jc)))) nota("g_der", "Página y numeración", "corregir", "El número de página no está a la derecha", "Va en la esquina superior derecha.");
+    if (arriba || abajo) {
+      const s0 = S[0], c0 = s0.primeraDistinta ? [s0.cab.first, s0.pie.first] : [s0.cab.default, s0.pie.default];
+      if (c0.some(v => v && v.pagina)) nota("g_car", "Página y numeración", "corregir", "La carátula muestra número de página", "Marca «Primera página diferente» en las opciones del encabezado.");
+      const sc = sinCap ? 0 : P[iCap].sec;
+      if (sc === 0) nota("g_rom", "Página y numeración", "corregir", "Las páginas antes del Capítulo I van con números romanos", "Pon un salto de sección (página siguiente) antes del Capítulo I. Usa i, ii, iii antes y 1, 2, 3 después.");
+      else {
+        if (!S.slice(0, sc).some(s => s.fmt === "lowerRoman")) nota("g_rom", "Página y numeración", "corregir", "Las páginas antes del Capítulo I van con números romanos", "En esa sección: Número de página > Formato > i, ii, iii.");
+        if (S[sc] && S[sc].fmt !== "decimal") nota("g_ara", "Página y numeración", "corregir", "Desde el Capítulo I van números arábigos", "Número de página > Formato > 1, 2, 3.");
+      }
+      S.forEach((s, k) => { if (k > sc && s.inicio !== undefined) nota("g_reinicia", "Página y numeración", "corregir", "La numeración vuelve a empezar", "Elige «Continuar desde la sección anterior» en Formato de número de página.", { txt: nomSec(k), extra: `empieza otra vez en ${s.inicio}` }); });
+    }
+  }
+  if (!doc.hayIndice) nota("g_indice", "Página y numeración", "corregir", "El índice no es automático", "Usa Referencias > Tabla de contenido. Para que funcione, cada título necesita su estilo (Título 1, Título 2…).");
+
+  /* ---------- Estructura ---------- */
+  if (sinCap) nota("e_cap", "Estructura", "corregir", "No encontré el Capítulo I", "Escribe «Capítulo I. Planteamiento del problema» con el estilo Título 1.");
+  else {
+    const L = tit.map(t => t.clave === "cap" || t.clave === "ape" ? norm((t.p.num || "") + " " + t.p.texto) : t.limpio), LC = L.map(s => s.replace(/^capitulo [ivx]+\W*/, ""));
+    const cortos = P.slice(iCap).filter(p => p.texto.trim().length < 120).map(p => norm(p.texto));
+    for (const e of ESTRUCTURA) if (!(e.libre && cortos.some(s => e.re.test(s))) && !L.some(s => e.re.test(s)) && !LC.some(s => e.re.test(s))) nota(e.opcional ? "e_op" : "e_falta", "Estructura", "revisar", e.opcional ? "Apartado que depende del tipo de estudio" : "No encontré estos apartados", "Los pide el esquema del plan de tesis 2026. Si están con otro nombre, compáralos con la guía.", { txt: e.n });
+    const x = L.findIndex(s => /antecedentes internacionales/.test(s)), y = L.findIndex(s => /antecedentes nacionales/.test(s));
+    if (x > y && y >= 0) nota("e_ant", "Estructura", "corregir", "Los antecedentes internacionales van primero", "Orden de la guía: 2.1.1 internacionales, 2.1.2 nacionales.", en(tit[y].p));
+    if (iRef > 0 && iUltCap > iRef) nota("e_ref", "Estructura", "corregir", "Las referencias van después del Capítulo IV", "El orden es: Capítulo IV, Referencias, Apéndices.", en(P[iRef]));
+  }
+
+  if (iRef > 0) { const m = P.findIndex((p, k) => k > iCap && k < iRef && !p.celda && !p.toc && p.texto.trim().length < 80 && /^(apendice.*)?matriz de consistencia/.test(norm(p.texto))); if (m > 0) nota("e_matriz", "Estructura", "corregir", "La matriz de consistencia va después de las referencias", "El orden es: Capítulo IV, Referencias, Apéndice 1. Matriz de consistencia.", en(P[m])); }
+
+  /* ---------- Formato de títulos ---------- */
+  const T = "Títulos"; let capAct = 0; const cuenta = {};
+  const VAL = { i: 1, ii: 2, iii: 3, iv: 4, v: 5, vi: 6, vii: 7 };
+  for (const t of tit) {
+    const { p, nivel, clave } = t, tx = p.texto.trim(), l = en(p);
+    if (clave === "ape") {
+      if (/^anexo/i.test(tx)) nota("t_anexo", T, "corregir", "Se escribe «Apéndice», no «Anexo»", "Apéndice 1. Matriz de consistencia", l);
+      else if (!/^Apéndices?$|^Apéndice \d+\. \S/.test(tx)) nota("t_ape", T, "corregir", "Revisa cómo está escrito el apéndice", "Se escribe con tilde, número simple y punto: Apéndice 1. Matriz de consistencia", l);
+      if (enMayus(p)) nota("t_mayus", T, "corregir", "Títulos en mayúsculas", "Los títulos llevan mayúscula solo al inicio, no todas las letras. Si los escribiste en minúsculas y salen así, cambia el estilo del título.", l);
+      continue;
+    }
+    if (clave === "cap") {
+      const lim = (p.num ? p.num + " " : "") + tx, m = RE_CAP.exec(lim); capAct = VAL[m[1].toLowerCase()] || capAct + 1;
+      if (/capitulo/i.test(m[0])) nota("t_tilde", T, "corregir", "«Capítulo» lleva tilde", "Capítulo I. Planteamiento del problema", l);
+      if (!/^\s*cap[ií]tulo\s+[IVX]+\.\s+\S/i.test(lim)) nota("t_cap", T, "corregir", "Revisa cómo está escrito el capítulo", "Va el número romano, un punto y el nombre en la misma línea: Capítulo I. Planteamiento del problema", l);
+    } else if (clave === "suelto") { if (/^\s*[IVX]+\.\s/.test((p.num || "") + " " + tx)) nota("t_cap", T, "corregir", "Revisa cómo está escrito el capítulo", "Va el número romano, un punto y el nombre en la misma línea: Capítulo I. Planteamiento del problema", l); }
+    else if (!clave) nota("t_sinnum", T, "corregir", "Títulos sin numeración", "Desde el nivel 2 los títulos van numerados: 1.2, 1.2.1…", l);
+    else if (/^\d/.test(clave)) {
+      const ns = clave.split(".").map(Number), padre = ns.slice(0, -1).join("."), ult = ns[ns.length - 1];
+      if (capAct && ns[0] !== capAct) nota("t_orden", T, "corregir", "La numeración de los títulos no es correlativa", "Revisa que no falte ni se repita un número.", en(p, 0, 0, `${clave} está dentro del Capítulo ${romano(capAct)}`));
+      else { const esp = (cuenta[padre] || 0) + 1; if (ult !== esp) nota("t_orden", T, "corregir", "La numeración de los títulos no es correlativa", "Revisa que no falte ni se repita un número.", en(p, 0, 0, `dice ${clave} y tocaba ${padre}.${esp}`)); }
+      cuenta[padre] = ult; for (const k in cuenta) if (k.startsWith(clave + ".") || k === clave) delete cuenta[k];
+    }
+    if (!p.nivelEstilo) nota("t_estilo", T, "corregir", "Títulos sin estilo de Word", "Aplica Título 1, Título 2 o Título 3 desde Inicio > Estilos. Sin eso no salen en el índice automático.", l);
+    if (enMayus(p)) nota("t_mayus", T, "corregir", "Títulos en mayúsculas", "Los títulos llevan mayúscula solo al inicio, no todas las letras. Si los escribiste en minúsculas y salen así, cambia el estilo del título.", l);
+    if (!negrita(p)) nota("t_negrita", T, "corregir", "Títulos sin negrita", "Todos los niveles van en negrita.", l);
+    const cu = cursivaDe(p); if ((nivel === 3 || nivel === 5) && !cu) nota("t_cur3", T, "corregir", "Faltan cursivas en títulos de nivel 3 o 5", "Los niveles 3 (1.2.1) y 5 van en negrita y cursiva.", l);
+    if ([1, 2, 4].includes(nivel) && cu) nota("t_cur2", T, "corregir", "Sobran cursivas en títulos de nivel 1, 2 o 4", "Estos niveles van solo en negrita.", l);
+    if (nivel === 1 && p.p.jc !== "center") nota("t_centro", T, "corregir", "Los títulos de nivel 1 van centrados", "Capítulos, Referencias.", l);
+    if (nivel > 1 && ["center", "right", "end"].includes(p.p.jc)) nota("t_izq", T, "corregir", "Los títulos desde el nivel 2 van a la izquierda", "Solo el nivel 1 va centrado.", l);
+    else if (nivel === 2 || nivel === 3) { if (!cerca(inicioLinea(p), 0, .1) || /^\t/.test(p.texto)) nota("t_san23", T, "corregir", "Sobra sangría en títulos de nivel 2 o 3", "Empiezan pegados al margen izquierdo.", en(p, 0, 0, cm(inicioLinea(p)))); }
+    else if (nivel >= 4 && !cerca(inicioLinea(p), REGLAS.sangria, .1) && !/^\t/.test(p.texto)) nota("t_san45", T, "corregir", "Falta sangría en títulos de nivel 4 o 5", "Llevan sangría de 1,27 cm.", en(p, 0, 0, cm(inicioLinea(p))));
+    if (/\.$/.test(tx) && !/\b(EIRL|S\.A)\.$/.test(tx)) nota("t_punto", T, "corregir", "Los títulos no terminan en punto", "Quita el punto final.", l);
+    const w = norm(tx), sinT = [...taparEnlaces(tx).matchAll(/(?<!\p{L})\p{L}+(?!\p{L})/gu)].filter(m => (Object.hasOwn(TILDES, m[0].toLowerCase()) && m[0].toLowerCase() !== "capitulo") || /\p{L}cion$/i.test(m[0]));
+    if (sinT.length && w) nota("t_tilde2", T, "corregir", "Falta una tilde en el título", "Las mayúsculas y los títulos también llevan tilde.", en(p, sinT[0].index, sinT[0].index + sinT[0][0].length));
+  }
+
+  /* ---------- Tablas y figuras ---------- */
+  const F = "Tablas y figuras", cuentaTF = { tabla: 0, figura: 0 };
+  const visibles = k => { const v = []; for (let j = k + 1; j < P.length && v.length < 3; j++) { if (P[j].celda) { v.push(P[j]); break; } if (P[j].texto.trim() || P[j].imagen) v.push(P[j]); } return v; };
+  P.forEach((p, k) => {
+    if (k < iCap || !vivo(p) || p.celda || p.titulo) return; const tx = p.texto.trim(), m = /^(tabla|figura)\s*(?:n\s*[°º.]*\s*)?(\d+)/i.exec(tx); if (!m || tx.length > 220) return;
+    const sig = visibles(k), solo = /^(tabla|figura)\s+\d+\.?$/i.test(tx);
+    if (!(solo || negrita(p) || cursivaDe(p) || (sig[0] && (sig[0].celda || sig[0].imagen)) && !/\.$/.test(tx))) return;
+    p.rotulo = true; const cl = m[1].toLowerCase(), nn = Number(m[2]), l = en(p);
+    if (/^(tabla|figura)\s*n/i.test(tx)) nota("f_n", F, "corregir", "Se escribe «Tabla 1», sin «N.°»", "Solo la palabra y el número: Tabla 1, Figura 1.", l);
+    if (!solo && !/^(tabla|figura)\s*n\s*[°º.]*\s*\d+\.?$/i.test(tx)) nota("f_linea", F, "corregir", "El número y el título de la tabla van en dos líneas", "Primera línea: Tabla 1, en negrita. Segunda línea: el título, en cursiva y sin punto final.", l);
+    else if (sig[0] && !sig[0].celda && sig[0].texto.trim() && !p.texto.includes("\n")) { sig[0].rotulo = true; if (!cursivaDe(sig[0])) nota("f_cursiva", F, "corregir", "El título de la tabla o figura va en cursiva", "Tabla 1 en negrita y, debajo, el título en cursiva.", en(sig[0])); if (/\.$/.test(sig[0].texto.trim())) nota("f_punto", F, "corregir", "El título de la tabla o figura no lleva punto final", "Quita el punto.", en(sig[0])); }
+    if (!negrita(p) && solo) nota("f_negrita", F, "corregir", "«Tabla 1» y «Figura 1» van en negrita", "Solo la palabra y el número van en negrita.", l);
+    if (["center", "right", "end"].includes(p.p.jc) || inicioLinea(p) > .1) nota("f_izq", F, "corregir", "El título de la tabla o figura va a la izquierda", "Sin centrar y sin sangría de primera línea.", l);
+    if (nn !== cuentaTF[cl] + 1) nota("f_orden", F, "corregir", "La numeración de tablas o figuras no es correlativa", "Se numeran 1, 2, 3… en el orden en que aparecen.", en(p, 0, 0, `tocaba ${m[1]} ${cuentaTF[cl] + 1}`)); cuentaTF[cl] = nn;
+  });
+  doc.tablas.forEach((t, k) => {
+    const cel = P.slice(t.ini, t.fin).filter(p => p.texto.trim()); if (!cel.length || t.fin <= iCap) return; const cap = P[t.ini].donde || "";
+    const nom = { txt: `Tabla que empieza con «${cel[0].texto.trim().slice(0, 40)}»`, extra: cap };
+    const otras = [...new Set(cel.flatMap(p => p.tramos.filter(r => r.s.trim()).map(r => r.pr.letra)).filter(x => x !== REGLAS.letra && !/symbol|wingdings|cambria math/i.test(x)))];
+    if (otras.length) nota("f_letra", F, "corregir", `Tablas con otro tipo de letra`, `Dentro de las tablas también va ${REGLAS.letra}.`, { ...nom, extra: `${cap}. Usa ${otras.join(", ")}` });
+    if (cel.filter(p => (p.p.primera ?? 0) > .3).length > cel.length * .2) nota("f_sangria", F, "corregir", "Las tablas no llevan sangría de primera línea", "Selecciona la tabla y pon Sangría especial: ninguna.", nom);
+    const antes = P.slice(Math.max(0, t.ini - 6), t.ini).filter(p => p.texto.trim() && !p.celda).slice(-2);
+    if (!antes.some(p => p.rotulo) && t.ini < (iRef > 0 ? iRef : iApe) && !/cronograma|presupuesto|recursos/i.test(cap)) nota("f_sinrot", F, "revisar", "Tabla sin número ni título", "Cada tabla lleva arriba su número y su título.", nom);
+  });
+
+  /* ---------- Texto corrido ---------- */
+  const X = "Texto", finTexto = iRef > 0 ? Math.max(iRef, iUltCap > iRef ? iApe : 0) : iApe, cuerpo = [];
+  const enRef = k => iRef > 0 && k > iRef && k < (P.findIndex((p, j) => j > iRef && p.titulo) + 1 || iApe + 1) - 1;
+  P.forEach((p, k) => {
+    if (k < iCap || k >= finTexto || enRef(k) || !vivo(p) || p.celda || p.titulo || p.rotulo || /^(nota|fuente)\b/i.test(p.texto.trim())) return;
+    if (p.tramos.filter(r => r.s.trim()).every(r => r.pr.tachado)) return;
+    cuerpo.push([p, k]);
+  });
+  const largo = cuerpo.filter(([p]) => p.texto.trim().length > 110 && !p.lista), tot = largo.length; let vacios = 0;
+  for (const [p] of largo) {
+    const bloque = ((p.p.izq ?? 0) > .9 && nPalabras(p.texto) >= 35) || (/^\s*[\p{L} ]{3,45}:\s/u.test(p.texto) && p.tramos.find(r => r.s.trim())?.pr.b); const l = x => en(p, 0, 0, x);
+    const il = interlineado(p); if (il === null) nota("x_inter", X, "corregir", "El interlineado no es doble", "Párrafo > Interlineado > Doble.", l("está en «exacto» o «mínimo»")); else if (!cerca(il, REGLAS.interlineado, .06)) nota("x_inter", X, "corregir", "El interlineado no es doble", "Párrafo > Interlineado > Doble.", l("está en " + String(Math.round(il * 100) / 100).replace(".", ",")));
+    if (!["both", "distribute"].includes(p.p.jc)) nota("x_just", X, "corregir", "Párrafos sin justificar", "El texto va alineado a los dos lados (Ctrl + J).", l());
+    if (!bloque) {
+      const pr = p.p.primera ?? 0, tab = /^\t/.test(p.texto);
+      if (tab && pr > .3) nota("x_doblesan", X, "corregir", "Doble sangría al inicio", "Tiene sangría y además un tabulador. Borra el tabulador.", l());
+      else if (tab) nota("x_tab", X, "corregir", "Sangría hecha con tabulador o espacios", "Usa Párrafo > Sangría especial > Primera línea: 1,27 cm.", l());
+      else if (/^ {2,}/.test(p.texto)) nota("x_tab", X, "corregir", "Sangría hecha con tabulador o espacios", "Usa Párrafo > Sangría especial > Primera línea: 1,27 cm.", l("hecha con espacios"));
+      else if (!cerca(pr, REGLAS.sangria, REGLAS.toleranciaSangria) || !cerca(p.p.izq, 0, .1)) nota("x_sangria", X, "corregir", "La sangría de primera línea no es de 1,27 cm", "Párrafo > Sangría especial > Primera línea: 1,27 cm. Izquierda y derecha en 0.", l(pr <= 0.05 ? "sin sangría" : cm(pr)));
+    }
+    const a = p.p.antes ?? 0, d = p.p.despues ?? 0; if (!cerca(a, REGLAS.espacioParrafo, REGLAS.toleranciaEspacio) || !cerca(d, REGLAS.espacioParrafo, REGLAS.toleranciaEspacio)) nota("x_espacio", X, "corregir", "El espacio entre párrafos no es de 6 puntos", "Párrafo > Espaciado > Anterior: 6 pto y Posterior: 6 pto.", l(`anterior ${Math.round(a)}, posterior ${Math.round(d)}`));
+  }
+  for (const [p] of [...cuerpo, ...tit.map(t => [t.p])]) {
+    const malos = p.tramos.filter(r => r.s.trim() && /[\p{L}\d]/u.test(r.s) && r.pr.letra !== REGLAS.letra && !/symbol|cambria math/i.test(r.pr.letra)); if (malos.length) nota("x_letra", X, "corregir", `Hay texto que no está en ${REGLAS.letra}`, "Todo el documento usa el mismo tipo de letra.", en(p, malos[0].i, malos[0].i + malos[0].s.length, [...new Set(malos.map(r => r.pr.letra))].join(", ")));
+    const tam = p.tramos.filter(r => /[\p{L}\d]/u.test(r.s) && !r.pr.vert && (r.pr.tam || 10) !== REGLAS.tamano); if (tam.length) nota("x_tam", X, "corregir", `Hay texto que no está en tamaño ${REGLAS.tamano}`, "El texto y los títulos van en tamaño 12.", en(p, tam[0].i, tam[0].i + tam[0].s.length, "tamaño " + [...new Set(tam.map(r => String(r.pr.tam || 10).replace(".", ",")))].join(", ")));
+    const col = p.tramos.filter(r => r.s.trim().length > 1 && !r.link && ((r.pr.color && !/^(auto|000000|0[0-2]0[0-2]0[0-2]|0D0D0D|1[0-9A-F]1[0-9A-F]1[0-9A-F]|2[0-9A-F]2[0-9A-F]2[0-9A-F])$/i.test(r.pr.color)) || (r.pr.resaltado && r.pr.resaltado !== "none"))); if (col.length) nota("x_color", X, "corregir", "Texto de color o resaltado", "En la versión que entregas todo el texto va en negro y sin resaltar.", en(p, col[0].i, col[0].i + col[0].s.length));
+  }
+  { let r = 0; for (let k = iCap; k < finTexto; k++) { const p = P[k]; if (p.celda) { r = 0; continue; } if (!p.texto.trim() && !p.imagen && !p.salto && !p.formula) { r++; if (r === 2) vacios++; } else r = 0; } if (vacios > 0) nota("x_vacios", X, "revisar", `Hay ${vacios === 1 ? "un lugar" : vacios + " lugares"} con varios Enter seguidos`, "Para pasar a otra página usa Ctrl + Enter. Para separar párrafos usa el espaciado."); }
+
+  /* ---------- Puntuación y citas en el texto ---------- */
+  for (const [p] of cuerpo) for (const h of revisarTexto(p.texto, { completo: p.texto.length > 150 && !p.lista })) nota("d_" + h.id, h.id[0] === "c" ? "Citas" : "Puntuación", h.grado, h.titulo, h.regla, en(p, h.i, h.f));
+
+  /* ---------- Referencias ---------- */
+  const refs = [];
+  if (iRef > 0) {
+    const RF = "Referencias"; let fin = P.findIndex((p, k) => k > iRef && p.titulo); if (fin < 0) fin = P.length;
+    for (let k = iRef + 1; k < fin; k++) {
+      const p = P[k], tx = p.texto; if (!tx.trim() || p.celda) continue; const l = x => en(p, 0, 0, x), parte = partesReferencia(tx.trim());
+      if (!parte && !/https?:|\d{4}/.test(tx)) { nota("l_noref", RF, "revisar", "Texto que no parece una referencia", "En esta lista van solo las referencias.", l()); continue; }
+      const recorte = tx.length - tx.trimStart().length, cur = p.tramos.filter(r => r.pr.i).map(r => [r.i - recorte, r.i + r.s.length - recorte]);
+      for (const h of revisarReferencia(tx.trim(), cur)) nota("d_" + h.id, RF, h.grado, h.titulo, h.regla, en(p, h.i + recorte, h.f + recorte));
+      if (!cerca(-(p.p.primera ?? 0), REGLAS.sangria, REGLAS.toleranciaSangria)) nota("l_francesa", RF, "corregir", "Falta la sangría francesa", "Párrafo > Sangría especial > Francesa: 1,27 cm. No uses tabulador ni Enter.", l((p.p.primera ?? 0) < -.05 ? cm(-p.p.primera) : "sin sangría francesa"));
+      const il = interlineado(p); if (il === null || !cerca(il, 2, .06)) nota("l_inter", RF, "corregir", "Las referencias también van a doble espacio", "Párrafo > Interlineado > Doble.", l());
+      const lt = p.tramos.filter(r => /[\p{L}]/u.test(r.s) && (r.pr.letra !== REGLAS.letra || (r.pr.tam || 10) !== REGLAS.tamano)); if (lt.length) nota("l_letra", RF, "corregir", `Referencias con otra letra o tamaño`, `Van en ${REGLAS.letra} ${REGLAS.tamano}.`, l([...new Set(lt.map(r => `${r.pr.letra} ${r.pr.tam || 10}`))].join(", ")));
+      if (parte) refs.push({ ...parte, p, usado: false, clave: norm(parte.autor + " " + parte.anio) });
+    }
+    for (let k = 1; k < refs.length; k++) { const a = refs[k - 1], b = refs[k], x = norm(a.autor).replace(/[^a-zñ ]/g, ""), y = norm(b.autor).replace(/[^a-zñ ]/g, ""); if (new Intl.Collator("es", { sensitivity: "base" }).compare(a.lead, b.lead) > 0) nota("l_alfa", RF, "corregir", "Las referencias no están en orden alfabético", "Se ordenan por el apellido del primer autor. Con el mismo autor, primero el año más antiguo.", en(b.p, 0, 0, `va antes de «${a.autor.trim().slice(0, 28)}»`)); else if (x === y && a.anio > b.anio && /^\d/.test(b.anio)) nota("l_alfa", RF, "corregir", "Las referencias no están en orden alfabético", "Se ordenan por el apellido del primer autor. Con el mismo autor, primero el año más antiguo.", en(b.p)); }
+    for (let k = 0; k < refs.length; k++) for (let j = 0; j < k; j++) { const a = refs[j], b = refs[k]; if (a.lead !== b.lead || a.anio.slice(0, 4) !== b.anio.slice(0, 4)) continue; const ta = norm(a.resto).slice(0, 45), tb = norm(b.resto).slice(0, 45); if (ta === tb) nota("l_doble", RF, "corregir", "Referencia repetida", "Deja una sola.", en(b.p)); else if (norm(a.autor) === norm(b.autor) && !/[a-z]$/.test(b.anio)) nota("l_letra_anio", RF, "corregir", "Mismo autor y mismo año", "Se distinguen con una letra, en la lista y en la cita: (2016a), (2016b).", en(b.p)); }
+    cruzar([...cuerpo.map(c => c[0]), ...P.filter((p, k) => k >= iCap && p.celda && p.texto.trim())], refs, nota, en);
+  } else if (!sinCap) nota("l_falta", "Referencias", "corregir", "No encontré la lista de referencias", "Debe tener el título «Referencias», después del Capítulo IV.");
+
+  const G = { corregir: 0, revisar: 1 };
+  const lista = [...H.values()].sort((a, b) => AREAS.indexOf(a.area) - AREAS.indexOf(b.area) || G[a.grado] - G[b.grado] || b.lugares.length - a.lugares.length);
+  return { lista, resumen: { parrafos: tot, titulos: tit.length, referencias: refs.length, tablas: doc.tablas.length } };
+}
+
+/* Cruce entre las citas del texto y la lista de referencias */
+function cruzar(ps, refs, nota, en) {
+  const citas = [], STOP = /^(de|del|la|las|los|el|y|e|en|para|segun|como|por|tabla|figura|ley|resolucion|directiva|decreto|articulo|capitulo)$/;
+  const nombre = new RegExp(`((?:(?:\\p{Lu}[\\p{L}'’.-]*|\\p{Lu}+|de|del|la|las|los|para|y|e|et|al\\.|&|\\[[^\\]]*\\]),?\\s+)+)$`, "u");
+  for (const p of ps) {
+    const t = taparEnlaces(p.texto);
+    for (const m of t.matchAll(/\(([^()]*)\)/g)) {
+      const c = m[1]; if (!/(?:1[5-9]\d\d|20\d\d)[a-z]?\b|[sn]\.\s?[fd]\./.test(c) || c.length > 260) continue;
+      const solo = /^\s*((?:1[5-9]\d\d|20\d\d)[a-z]?|[sn]\.\s?[fd]\.)\s*(?:,\s*(?:pp?\.|p[áa]rr).*)?$/.exec(c);
+      if (solo) { const antes = t.slice(Math.max(0, m.index - 130), m.index), q = nombre.exec(antes.replace(/,\s*$/, " ")); if (!q) continue; let quien = q[1].trim(); quien = quien.replace(/^(?:(?:de|del|la|las|los|para|y|e|el),?\s+)+/i, "").replace(/^(Según|Para|Asimismo|Como|En|El|La|Los|Las|Finalmente|Además|Por|Adicionalmente|Desde|Así|También),?\s+/u, ""); if (/\p{Lu}/u.test(quien)) citas.push({ p, quien, anio: solo[1].replace(/\s/g, "").replace("n.d.", "s.f."), i: m.index - Math.min(quien.length + 1, m.index), f: m.index + m[0].length, narr: true }); continue; }
+      let pos = m.index + 1; for (const parte of c.split(";")) {
+        let s = parte; const sec = /como se cit[oóa] en\s+(.*)$/i.exec(s) || /citado (?:por|en)\s+(.*)$/i.exec(s); if (sec) s = sec[1];
+        const z = /^(.*?),?\s*((?:1[5-9]\d\d|20\d\d)[a-z]?|[sn]\.\s?[fd]\.)/.exec(s.trim());
+        if (z && /\p{Lu}/u.test(z[1]) && !/[<>=]|tabla|figura|ley|resoluci/i.test(z[1])) citas.push({ p, quien: z[1], anio: z[2].replace(/\s/g, "").replace("n.d.", "s.f."), i: pos, f: pos + parte.length }); pos += parte.length + 1;
+      }
+    }
+  }
+  const mismo = (quien, r) => {
+    const q = norm(quien.replace(/[\[\]().,]/g, " ")), pal = q.split(" ").filter(w => w.length > 1 && !STOP.test(w)), lead = r.lead.replace(/[.,()]/g, " ").replace(/\s+/g, " ").trim(), l1 = lead.split(" ").filter(w => w.length > 1 && !STOP.test(w));
+    if (!pal.length || !l1.length) return false;
+    for (const w of pal) if (SIGLAS[w] && SIGLAS[w].test(lead)) return true;
+    for (const w of l1) if (SIGLAS[w] && SIGLAS[w].test(q)) return true;
+    if (r.org) { const ini = l1.map(w => w[0]).join(""); if (pal.some(w => w.length > 2 && w === ini)) return true; return pal[0] === l1[0] && (l1.length < 2 || pal.length < 2 || pal.includes(l1[1])) || q.includes(lead); }
+    return pal.slice(0, 2).includes(l1[0]) || pal.includes(l1[0]) && !/et al/.test(q);
+  };
+  for (const c of citas) {
+    const cand = refs.filter(r => mismo(c.quien, r)), ok = cand.filter(r => r.anio.slice(0, 4) === c.anio.slice(0, 4) || r.anio === c.anio);
+    if (ok.length) { const ex = ok.filter(r => r.anio === c.anio); (ex.length ? ex : ok).forEach(r => r.usado = true);
+      if (ok.length === 1 && !ok[0].org) {
+        const na = [...ok[0].autor.matchAll(/,\s?\p{Lu}\./gu)].length, etal = /et\.? al/i.test(c.quien), dos = /\s(y|e|&)\s/.test(c.quien);
+        if (na >= 3 && !etal && !dos) nota("z_etal", "Citas", "corregir", "Falta «et al.» o el segundo autor", "Con dos autores van los dos: Pérez y Rojas (2020). Con tres o más: Pérez et al. (2020).", en(c.p, c.i, c.f, `la referencia tiene ${na} autores`));
+        else if (na === 2 && !dos && !etal) nota("z_etal", "Citas", "corregir", "Falta «et al.» o el segundo autor", "Con dos autores van los dos: Pérez y Rojas (2020). Con tres o más: Pérez et al. (2020).", en(c.p, c.i, c.f, "la referencia tiene 2 autores"));
+        else if (na > 0 && na < 3 && etal) nota("z_etal2", "Citas", "corregir", "«et al.» es solo para tres o más autores", "Con uno o dos autores se escriben todos los apellidos.", en(c.p, c.i, c.f, `la referencia tiene ${na} ${na === 1 ? "autor" : "autores"}`));
+      }
+      continue; }
+    if (cand.length) { cand.forEach(r => r.casi = true); nota("z_anio", "Citas", "corregir", "El año de la cita no coincide con la lista", "El autor está en las referencias, pero con otro año.", en(c.p, c.i, c.f, `en la lista: ${[...new Set(cand.map(r => r.anio))].join(", ")}`)); }
+    else nota("z_cita", "Citas", "corregir", "Citas que no están en la lista de referencias", "Toda cita del texto necesita su referencia. Revisa también si el apellido está escrito igual.", en(c.p, c.i, c.f));
+  }
+  /* Segunda búsqueda: citas mal escritas que igual mencionan al autor y el año */
+  const todo = norm(ps.map(p => p.texto).join(" | "));
+  refs.forEach(r => { if (r.usado || r.casi) return; const w = r.lead.split(" ").filter(x => x.length > 2 && !STOP.test(x))[0]; if (!w) return; const sig = Object.keys(SIGLAS).find(k => SIGLAS[k].test(r.lead)); for (const c of [w, sig].filter(Boolean)) if (new RegExp(`(?<![a-zñ])${c.replace(/[^a-zñ0-9]/g, ".")}(?![a-zñ])[^|]{0,120}${r.anio.slice(0, 4)}`).test(todo)) r.usado = true; });
+  refs.forEach(r => { if (!r.usado && !r.casi) nota("z_ref", "Referencias", "corregir", "Referencias que no se citan en el texto", "La lista solo lleva las fuentes citadas. Cítala o quítala.", en(r.p)); });
+}
+
+/* ============================================================
+   6. LA PÁGINA
+   ============================================================ */
+const $ = id => document.getElementById(id);
+const el = (t, a = {}, ...h) => { const e = document.createElement(t); for (const k in a) if (k === "class") e.className = a[k]; else if (k.startsWith("on")) e.addEventListener(k.slice(2), a[k]); else e.setAttribute(k, a[k]); e.append(...h.filter(x => x !== null && x !== undefined)); return e; };
+const plural = (n, u, m) => `${n} ${n === 1 ? u : m}`;
+const aviso = (donde, msg) => { $(donde).replaceChildren(...(msg ? [el("div", { class: "aviso" }, msg)] : [])); };
+
+/* Pestañas */
+const tabs = [...document.querySelectorAll("[role=tab]")];
+const elegir = (t, foco) => { for (const x of tabs) { const s = x === t; x.setAttribute("aria-selected", s); x.tabIndex = s ? 0 : -1; $(x.getAttribute("aria-controls")).hidden = !s; } if (foco) t.focus(); };
+tabs.forEach((t, k) => { t.onclick = () => elegir(t); t.onkeydown = e => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) elegir(tabs[(k + d + tabs.length) % tabs.length], true); }; });
+
+function lapiz(r, a, tr, ta) {
+  const m = el("div", { class: "lapiz", "aria-hidden": "true" }, el("i"), el("span", { class: "r" }), el("span", { class: "a" }), el("i"));
+  const poner = (x, y) => { m.children[1].style.flexGrow = x; m.children[2].style.flexGrow = y; }; poner(1, 1); requestAnimationFrame(() => requestAnimationFrame(() => poner(r || (a ? 0 : 1), a || (r ? 0 : 1))));
+  return [m, el("div", { class: "leyenda" }, el("div", {}, el("b", { class: "rojo" }, `${r} por corregir`), el("small", {}, tr)), el("div", {}, el("b", { class: "azul" }, `${a} por revisar`), el("small", {}, ta)))];
+}
+
+/* ---------- Documento ---------- */
+function recorte(p, i, f, grado) {
+  const t = p.texto; if (!f) { const s = t.trim(); return el("span", { class: "x" }, s.length > 110 ? s.slice(0, 110) + "…" : s); }
+  const a = Math.max(0, i - 45), b = Math.min(t.length, f + 35), mid = t.slice(i, f);
+  return el("span", { class: "x" }, (a ? "…" : "") + t.slice(a, i), el("mark", { class: grado }, mid.length > 130 ? mid.slice(0, 130) + "…" : mid), t.slice(f, b) + (b < t.length ? "…" : ""));
+}
+function lugar(l, h, doc) {
+  if (l.txt) return el("li", {}, el("span", { class: "x" }, l.txt), l.extra ? el("span", { class: "d" }, l.extra) : null);
+  const pg = doc.hayPag ? `pág. ${l.p.pag} aprox.` : "", esTit = l.p.titulo && !l.f;
+  return el("li", {}, el("span", { class: "d" }, [esTit ? "" : l.p.donde, pg, l.extra].filter(Boolean).join(", ")), recorte(l.p, l.i, l.f, h.grado));
+}
+function tarjeta(h, doc) {
+  const n = h.lugares.length, TOPE = 8, ul = el("ul", { class: "lug" }, ...h.lugares.slice(0, TOPE).map(l => lugar(l, h, doc))), d = el("div", { class: "dentro" }, el("p", {}, h.regla), ul);
+  if (n > TOPE) { const b = el("button", { class: "otra", onclick: () => { ul.append(...h.lugares.slice(TOPE).map(l => lugar(l, h, doc))); b.remove(); } }, `Ver los otros ${n - TOPE}`); d.append(b); }
+  return el("details", { class: "h" }, el("summary", {}, el("span", { class: "n " + (h.grado === "corregir" ? "rojo" : "azul") }, String(Math.max(1, n))), el("span", { class: "t" }, h.titulo), el("span", { class: "ver", "aria-hidden": "true" })), d);
+}
+const comoTexto = (nombre, lista, doc) => [`Revisión de ${nombre}`, ...AREAS.flatMap(a => { const L = lista.filter(h => h.area === a); return L.length ? ["", a.toUpperCase(), ...L.flatMap(h => [`[${h.grado === "corregir" ? "Corregir" : "Revisar"}] ${h.titulo}. ${h.regla}`, ...h.lugares.slice(0, 20).map(l => "   - " + (l.txt ? [l.txt, l.extra].filter(Boolean).join(": ") : [l.p.donde, doc.hayPag ? `pág. ${l.p.pag} aprox.` : "", l.extra, "«" + (l.f ? l.p.texto.slice(Math.max(0, l.i - 25), l.f + 15) : l.p.texto).trim().slice(0, 90) + "»"].filter(Boolean).join(", ")))])] : []; })].join("\n");
+
+function mostrarDocumento(nombre, doc, { lista, resumen }) {
+  const r = lista.filter(h => h.grado === "corregir"), a = lista.filter(h => h.grado !== "corregir"), cu = x => x.reduce((s, h) => s + Math.max(1, h.lugares.length), 0), R_ = $("r-doc");
+  const tit = el("h2", { tabindex: "-1" }, nombre), limpias = AREAS.filter(x => !lista.some(h => h.area === x));
+  const abrir = el("button", { class: "otra", onclick: () => { const D = [...R_.querySelectorAll("details")], o = !D.every(d => d.open); D.forEach(d => d.open = o); abrir.textContent = o ? "Cerrar todo" : "Abrir todo"; } }, "Abrir todo");
+  const copiar = el("button", { class: "otra", onclick: async () => { const t = comoTexto(nombre, lista, doc); try { await navigator.clipboard.writeText(t); } catch { const x = el("textarea"); x.value = t; document.body.append(x); x.select(); document.execCommand("copy"); x.remove(); } copiar.textContent = "Lista copiada"; setTimeout(() => copiar.textContent = "Copiar lista", 2500); } }, "Copiar lista");
+  const imp = el("button", { class: "otra", onclick: () => { R_.querySelectorAll("details").forEach(d => d.open = true); window.print(); } }, "Imprimir o guardar en PDF");
+  R_.replaceChildren(tit, el("p", { class: "nota", style: "margin:.2rem 0 0" }, `Leí ${plural(resumen.titulos, "título", "títulos")}, ${plural(resumen.parrafos, "párrafo", "párrafos")}, ${plural(resumen.tablas, "tabla", "tablas")} y ${plural(resumen.referencias, "referencia", "referencias")}.`));
+  R_.append(...lapiz(r.length, a.length, plural(cu(r), "lugar marcado", "lugares marcados"), a.length ? plural(cu(a), "lugar para mirar", "lugares para mirar") : "nada pendiente"));
+  if (!lista.length) R_.append(el("p", {}, "No encontré errores de los que esta página sabe revisar. Igual lee tu plan una vez más antes de entregarlo."));
+  else {
+    R_.append(el("p", { class: "nota" }, "El rojo incumple la guía o APA 7. El azul depende del caso: míralo y decide. Toca cada punto para ver la regla y dónde está."), el("div", { class: "fila botones", style: "margin-top:0" }, abrir, copiar, imp));
+    for (const x of AREAS) { const L = lista.filter(h => h.area === x); if (L.length) R_.append(el("h3", {}, x), ...L.map(h => tarjeta(h, doc))); }
+    if (limpias.length) R_.append(el("p", { class: "nota", style: "margin-top:1.5rem" }, `Sin observaciones en: ${limpias.join(", ").toLowerCase()}.`));
+  }
+  R_.hidden = false; tit.focus({ preventScroll: true }); R_.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+}
+async function abrirArchivo(f) {
+  if (!f) return; aviso("aviso-doc"); $("r-doc").hidden = true;
+  const ext = f.name.split(".").pop().toLowerCase();
+  if (ext === "pdf") return aviso("aviso-doc", "Es un PDF y no guarda los datos de formato. Sube el archivo de Word (.docx).");
+  if (ext === "doc" || ext === "odt") return aviso("aviso-doc", `Es un archivo .${ext}. Ábrelo en Word, elige Guardar como > Documento de Word (.docx) y sube ese.`);
+  if (ext !== "docx") return aviso("aviso-doc", "Solo puedo leer archivos de Word (.docx).");
+  if (f.size > REGLAS.maxMB * 1048576) return aviso("aviso-doc", `El archivo pesa más de ${REGLAS.maxMB} MB. Comprime las imágenes en Word y vuelve a subirlo.`);
+  if (typeof DecompressionStream === "undefined") return aviso("aviso-doc", "Tu navegador es muy antiguo para leer el archivo. Actualízalo o usa una versión reciente de Chrome, Edge o Firefox.");
+  try { const d = await leerDocx(await f.arrayBuffer()); mostrarDocumento(f.name, d, revisarDocumento(d)); }
+  catch (e) { console.error(e); aviso("aviso-doc", e instanceof ErrorArchivo ? "No pude abrir el archivo. Puede estar dañado o tener contraseña. Ábrelo en Word, guárdalo otra vez como .docx y vuelve a subirlo." : "Algo de este documento no se pudo leer. Ábrelo en Word, guárdalo otra vez como .docx y vuelve a subirlo. Si sigue igual, avisa a tu asesora o asesor."); }
+}
+$("archivo").onchange = e => { abrirArchivo(e.target.files[0]); e.target.value = ""; };
+{ const s = $("soltar"); for (const ev of ["dragover", "dragleave", "drop"]) s.addEventListener(ev, e => { e.preventDefault(); s.classList.toggle("encima", ev === "dragover"); if (ev === "drop") abrirArchivo(e.dataTransfer.files[0]); }); for (const ev of ["dragover", "drop"]) window.addEventListener(ev, e => e.preventDefault()); }
+
+/* ---------- Texto marcado (párrafo y referencia) ---------- */
+function mostrarTexto(id, texto, hall, cursiva, limpio) {
+  const num = new Map(), R_ = $(id); for (const h of hall) if (!num.has(h.titulo)) num.set(h.titulo, { n: num.size + 1, ...h });
+  const cortes = [...new Set([0, texto.length, ...hall.flatMap(h => [h.i, h.f]), ...cursiva.flat()])].filter(x => x >= 0 && x <= texto.length).sort((a, b) => a - b), caja = el("div", { class: "marcado" });
+  for (let k = 0; k < cortes.length - 1; k++) {
+    const [a, b] = [cortes[k], cortes[k + 1]], s = texto.slice(a, b), it = cursiva.some(([x, y]) => a >= x && b <= y), nodo = it ? el("i", {}, s) : s;
+    const act = hall.filter(h => h.i <= a && h.f >= b), corto = act.filter(h => h.f - h.i < 200 || hall.length === 1); if (!act.length) { caja.append(nodo); continue; }
+    const fin = [...new Set(act.filter(h => h.f === b).map(h => num.get(h.titulo).n))]; const usar = corto.length ? corto : act;
+    caja.append(el("mark", { class: usar.some(h => h.grado === "corregir") ? "corregir" : "revisar" }, nodo, fin.length ? el("sup", {}, fin.join(",")) : null));
+  }
+  const L = [...num.values()], r = L.filter(h => h.grado === "corregir").length, tit = el("h2", { tabindex: "-1" }, L.length ? "Lo que encontré" : limpio);
+  R_.replaceChildren(tit, ...(L.length ? lapiz(r, L.length - r, "incumple APA 7 o la puntuación", "depende del caso") : []), caja, el("ol", { class: "obs" }, ...L.map(h => el("li", {}, el("span", { class: "n " + (h.grado === "corregir" ? "rojo" : "azul") }, String(h.n)), el("div", {}, el("b", {}, h.titulo), h.regla)))));
+  if (!L.length) R_.append(el("p", { class: "nota" }, "Solo reviso la forma. Compara siempre los datos con la fuente original."));
+  R_.hidden = false; tit.focus({ preventScroll: true }); R_.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
+}
+
+/* ---------- Un párrafo ---------- */
+const contar = (id, n, max) => { $(id).textContent = `${n} de ${max} caracteres`; $(id).classList.toggle("pasado", n > max); };
+const cPar = () => contar("c-par", $("parrafo").value.length, REGLAS.maxCaracteresParrafo); $("parrafo").oninput = cPar; cPar();
+$("b-par").onclick = () => {
+  const v = $("parrafo").value.replace(/\r/g, ""), t = v.trim(); aviso("aviso-par"); $("r-par").hidden = true;
+  if (!t) return aviso("aviso-par", "Pega un párrafo para revisarlo.");
+  if (t.split(/\n+/).filter(x => x.trim().length > 60).length > 1 || /\n\s*\n/.test(t)) return aviso("aviso-par", "Hay más de un párrafo. Pega uno por vez. Si quieres revisar todo el plan, usa «Documento».");
+  if (t.length > REGLAS.maxCaracteresParrafo) return aviso("aviso-par", `El párrafo pasa de ${REGLAS.maxCaracteresParrafo} caracteres. Revisa una parte por vez.`);
+  const x = t.replace(/\n/g, " "); mostrarTexto("r-par", x, revisarTexto(x), [], "No encontré errores en este párrafo");
+};
+
+/* ---------- Una referencia ---------- */
+const MODELOS = {
+  libro: ["Apellido, A. A., y Apellido, B. B. (año). ", "*Título del libro", " (3.ª ed.). Editorial. https://doi.org/xxxx"],
+  articulo: ["Apellido, A. A. (año). Título del artículo. ", "*Nombre de la Revista, 12", "(3), 45-60. https://doi.org/xxxx"],
+  tesis: ["Apellido, A. A. (año). ", "*Título de la tesis", " [Tesis de licenciatura, Nombre de la Universidad]. https://enlace"],
+  web: ["Apellido, A. A. o Institución. (año). ", "*Título de la página o del informe", ". https://enlace"]
+};
+const tipoAct = () => document.querySelector("input[name=tipo]:checked").value;
+const verModelo = () => $("modelo").replaceChildren(...MODELOS[tipoAct()].map(s => s[0] === "*" ? el("i", {}, s.slice(1)) : s)); $("tipos").onchange = verModelo; verModelo();
+const caja = $("referencia");
+function leerCaja() {
+  let t = ""; const c = [];
+  (function w(n, it) { for (const x of n.childNodes) { if (x.nodeType === 3) { const s = x.data.replace(/[\n\u00a0]/g, " "); if (it && s) c.push([t.length, t.length + s.length]); t += s; } else if (x.nodeType === 1) { if (x.tagName === "BR") { t += " "; continue; } w(x, it || /^(I|EM)$/.test(x.tagName) || x.style.fontStyle === "italic"); } } })(caja, false);
+  const ini = t.length - t.trimStart().length, tt = t.trim(); return { t: tt, c: c.map(([a, b]) => [Math.max(0, a - ini), Math.min(tt.length, b - ini)]).filter(([a, b]) => b > a) };
+}
+const cRef = () => contar("c-ref", leerCaja().t.length, REGLAS.maxCaracteresReferencia); caja.oninput = cRef; cRef();
+caja.onpaste = e => {
+  e.preventDefault(); const h = e.clipboardData.getData("text/html"), frag = document.createDocumentFragment();
+  if (h) { const d = new DOMParser().parseFromString(h, "text/html"); d.querySelectorAll("style,script,title,head").forEach(x => x.remove());
+    (function w(n, it) { for (const x of n.childNodes) { if (x.nodeType === 3) { const s = x.data.replace(/\s+/g, " "); if (s) frag.append(it && s.trim() ? el("i", {}, s) : s); } else if (x.nodeType === 1) { const fs = x.style && x.style.fontStyle; w(x, fs === "normal" ? false : it || /^(I|EM)$/.test(x.tagName) || fs === "italic"); } } })(d.body, false);
+  } else frag.append(e.clipboardData.getData("text/plain").replace(/\s+/g, " "));
+  const s = getSelection(); if (s.rangeCount && caja.contains(s.anchorNode)) { const r = s.getRangeAt(0); r.deleteContents(); r.insertNode(frag); r.collapse(false); s.removeAllRanges(); s.addRange(r); } else caja.append(frag); cRef();
+};
+$("b-cur").onmousedown = e => e.preventDefault();
+$("b-cur").onclick = () => { caja.focus(); document.execCommand("italic"); };
+$("b-ref").onclick = () => {
+  const { t, c } = leerCaja(); aviso("aviso-ref"); $("r-ref").hidden = true;
+  if (!t) return aviso("aviso-ref", "Pega una referencia para revisarla.");
+  if (t.length > REGLAS.maxCaracteresReferencia || (t.match(/\(\d{4}[a-z]?\)\./g) || []).length > 1) return aviso("aviso-ref", "Parece más de una referencia. Pega una por vez. Para revisar toda la lista, usa «Documento».");
+  mostrarTexto("r-ref", t, revisarReferencia(t, c, tipoAct()), c, "No encontré errores en esta referencia");
+};
+
+</script>
+</body>
+</html>
