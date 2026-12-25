@@ -521,7 +521,7 @@ async function leerDocx(buf) {
   /* Numeración automática */
   const abs = {}, nums = {};
   if (numx) {
-    for (const a of kids(numx, "abstractNum")) { const l = {}; for (const v of kids(a, "lvl")) l[at(v, "ilvl")] = { ini: num(at(kid(v, "start"), "val")) ?? 1, fmt: at(kid(v, "numFmt"), "val"), txt: at(kid(v, "lvlText"), "val") || "", p: leerPPr(kid(v, "pPr")) }; abs[at(a, "abstractNumId")] = l; }
+    for (const a of kids(numx, "abstractNum")) { const l = {}; for (const v of kids(a, "lvl")) l[at(v, "ilvl")] = { ini: num(at(kid(v, "start"), "val")) ?? 1, fmt: at(kid(v, "numFmt"), "val"), txt: at(kid(v, "lvlText"), "val") || "", p: leerPPr(kid(v, "pPr")), legal: !!onoff(kid(v, "isLgl")) }; abs[at(a, "abstractNumId")] = l; }
     for (const n of kids(numx, "num")) { const ov = {}; for (const o of kids(n, "lvlOverride")) { const s = num(at(kid(o, "startOverride"), "val")); if (s !== undefined) ov[at(o, "ilvl")] = s; } nums[at(n, "numId")] = { abs: at(kid(n, "abstractNumId"), "val"), ov }; }
   }
   const cont = {}, usados = new Set();
@@ -532,7 +532,7 @@ async function leerDocx(buf) {
     for (let k = 0; k < lv; k++) if (c[k] === undefined && L[k]) c[k] = n.ov[k] ?? L[k].ini;
     c[lv] = c[lv] === undefined ? (n.ov[lv] ?? L[lv].ini) : c[lv] + 1;
     for (const k in c) if (Number(k) > lv) delete c[k];
-    return { fmt: L[lv].fmt, txt: L[lv].txt.replace(/%(\d)/g, (_, k) => L[k - 1] ? formatoNum(c[k - 1] ?? L[k - 1].ini, L[k - 1].fmt) : ""), p: L[lv].p };
+    return { fmt: L[lv].fmt, txt: L[lv].txt.replace(/%(\d)/g, (_, k) => L[k - 1] ? formatoNum(c[k - 1] ?? L[k - 1].ini, L[lv].legal ? "decimal" : L[k - 1].fmt) : ""), p: L[lv].p };
   };
 
   /* Encabezados y pies */
