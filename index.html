@@ -332,10 +332,18 @@ function partesReferencia(texto) {
   const lead = norm(org ? autor.replace(/[.\s]+$/, "") : autor.split(",")[0].replace(/\./g, ""));
   return { autor, anio: m[1] ? m[1] + (m[2] || "") : "s.f.", iAnio: m.index, fAnio: fin, resto, org, lead };
 }
+/* Cuando el año no está en su sitio, igual ubica dónde termina el autor. */
+function finAutor(t) {
+  const m = /^\s*(?:\p{Lu}[\p{L}'’ -]+,\s(?:\p{Lu}\.[\s-]?)+(?:,?\s*(?:y\s|e\s|&\s?))?,?\s*)+/u.exec(t);
+  if (m) return m[0].trimEnd().length;
+  const k = t.search(/\.\s/); return k > 0 && k < 120 ? k + 1 : 0;
+}
+const BASES = "Redalyc|SciELO|Dialnet|ProQuest|EBSCO(?:host)?|Google Acad[eé]mico|Google Scholar|Scopus|ResearchGate|Latindex|Academia\\.edu";
 function tipoReferencia(t) {
   if (/tesis|trabajo de (investigaci[oó]n|suficiencia|grado)/i.test(t.replace(RE_ANIO_REF, "")) && /universidad|escuela|pontificia|instituto/i.test(t) && !/revista/i.test(t)) return "tesis";
   const s = taparEnlaces(t);
   if (/\d+\s*\(\s*\d+[^)]*\)\s*[,:.]?|\brevista\b.*,\s*\d+|,\s*\d+,\s*\d+\s*[-–]\s*\d+/i.test(s.slice(s.search(RE_ANIO_REF) + 6))) return "articulo";
+  if (/\b(revista|journal|redalyc|scielo|dialnet)\b/i.test(s) && !/\b(editorial|informe|libro)\b/i.test(s)) return "articulo";
   return "otro";
 }
 
@@ -349,8 +357,11 @@ function revisarReferencia(texto, cursiva = null, tipo = null) {
 
   each(/&/g, (m, i, f) => { if (!p || i < p.iAnio) add("r_y", "corregir", "Usa «y» antes del último autor, no «&»", "Pérez, J., y Rojas, M. (2020).", i, f); });
   each(/\bet\.?\s+al\b\.?/gi, (m, i, f) => add("r_etal", "corregir", "En la lista no se usa «et al.»", "En la referencia van todos los autores, hasta 20. «et al.» es solo para las citas.", i, f));
-  if (!p) add("r_anio", "corregir", "Falta el año entre paréntesis", "Después del autor va el año: Pérez, J. (2020). Si no tiene fecha: (s.f.).", 0, Math.min(40, L));
-  else {
+  if (!p) {
+    const otro = /(?<![\d\/-])(?:1[5-9]\d\d|20\d\d)(?![\d\/-])/.exec(t), fa = finAutor(t);
+    if (otro) add("r_anio", "corregir", "El año no está en su lugar", "Va después del autor, entre paréntesis y con punto: Pérez, J. (2020).", otro.index, otro.index + 4);
+    else add("r_anio", "corregir", "Falta el año entre paréntesis", "Después del autor va el año: Pérez, J. (2020). Si no tiene fecha: (s.f.).", Math.max(0, fa - 12), fa || Math.min(40, L));
+  } else {
     const A = p.autor, Ai = 0, Af = p.iAnio;
     if (/^\d/.test(p.anio) && parseInt(p.anio) > new Date().getFullYear()) add("r_futuro", "corregir", "El año todavía no llega", "Revisa el año en la fuente original.", p.iAnio, p.fAnio);
     if (texto[p.fAnio] !== ".") add("r_punto_anio", "corregir", "Falta el punto después del año", "Pérez, J. (2020). Título…", p.iAnio, p.fAnio + 1);
@@ -369,8 +380,11 @@ function revisarReferencia(texto, cursiva = null, tipo = null) {
     }
     if (/,\s*\.|\.\s*,\s*,/.test(A)) { const k = A.search(/,\s*\.|\.\s*,\s*,/); add("r_signos", "corregir", "Signos repetidos o sueltos", "Revisa la coma y el punto marcados.", k, k + 4); }
 
-    /* Título */
-    const ini = p.fAnio + (/^[.\s]*/.exec(p.resto)[0].length), cuerpo = t.slice(ini);
+  }
+
+  /* Título y datos de la fuente: se revisan aunque falte el año */
+  {
+    const fa = p ? p.fAnio : finAutor(t), ini = fa + /^[.\s]*/.exec(t.slice(fa))[0].length, cuerpo = t.slice(ini);
     const corte = /[.?!](?=\s|$)|\s\[|\s\((?=Tesis|\d+[^)]*ed)/i.exec(cuerpo.replace(/\b(?:I\.E|N\.[°º]|D\.F|S\.A)\./g, m => "x".repeat(m.length)));
     const fTit = ini + (corte ? corte.index : cuerpo.length);
     if (cursiva) {
@@ -382,9 +396,16 @@ function revisarReferencia(texto, cursiva = null, tipo = null) {
       } else if (enCursiva(ini, fTit) < .5) add("r_cursiva", "corregir", "Falta la cursiva en el título", "En libros, tesis, informes y páginas web, el título va en cursiva.", ini, fTit);
     }
     if (!url && t.slice(fTit).replace(/[\s.]/g, "").length < 3) add("r_fuente", "revisar", "Falta decir dónde se publicó", "Después del título va la editorial, la universidad o el enlace.", fTit - 20, L);
-    if (tipo === "articulo" && auto !== "articulo") add("r_art_datos", "corregir", "Faltan los datos de la revista", "Después del título: Revista, volumen(número), páginas.", fTit, L);
+    if (clase === "articulo") {
+      const d = t.slice(fTit).replace(/https?:x*|x{6,}/g, m => " ".repeat(m.length)).replace(/(?<![\d(–-])(?:19|20)\d\d(?![\d)(–-])/g, "    ");
+      const nro = /\(\s*(?:\d+|n[uú]m|esp|supl)/i.test(d), vol = /(?:^|[\s,.])\d{1,4}\s*\(/.test(d) || /,\s*(?:vol\.?\s*)?\d{1,4}\s*,/i.test(d), pag = /\d+\s*[-–]\s*\d+|\be\d{2,}|\)\s*[,:]\s*\d+|,\s*\d+\s*,\s*\d+/.test(d);
+      const falta = [!vol && !nro ? "el volumen" : null, !nro ? "el número" : null, !pag ? "las páginas" : null].filter(Boolean);
+      if (falta.length) add("r_art_datos", vol && pag ? "revisar" : "corregir", "Faltan datos de la revista: " + (falta.length > 1 ? falta.slice(0, -1).join(", ") + " y " + falta[falta.length - 1] : falta[0]), "Después del título va: Revista, volumen(número), páginas. Por ejemplo: Revista de Prueba, 5(13), 41-44. Algunas revistas no tienen número.", fTit + 1 + /^[.\s]*/.exec(t.slice(fTit + 1))[0].length, L);
+      if (falta.length) Object.assign(out[out.length - 1], { tituloDoc: "Faltan datos de la revista", extra: "falta " + (falta.length > 1 ? falta.slice(0, -1).join(", ") + " y " + falta[falta.length - 1] : falta[0]) });
+      if (!url && !/\bdoi\b|\b10\.\d{4}/i.test(texto)) add("r_enlace", "revisar", "Falta el DOI o el enlace", "Si el artículo está en internet, termina con su DOI como enlace (https://doi.org/…) o con la dirección de la página.", Math.max(fTit, L - 14), L);
+    }
     if (tipo === "web" && !url) add("r_web_url", "corregir", "Falta el enlace", "La página web termina con su dirección completa, que empieza con https://", L - 15, L);
-    const mt = /tesis de |tesis doctoral|trabajo de/i.exec(t.slice(p.fAnio)), iT = mt ? p.fAnio + mt.index : fTit;
+    const mt = /tesis de |tesis doctoral|trabajo de/i.exec(t.slice(fa)), iT = mt ? fa + mt.index : fTit;
     if (tipo === "tesis" && !/\[[^\]]*(tesis|trabajo)/i.test(t)) add("r_tesis", "corregir", "El tipo de tesis va entre corchetes con la universidad", "Título en cursiva [Tesis de licenciatura, Nombre de la Universidad].", iT, mt ? iT + 24 : L);
   }
 
@@ -405,6 +426,8 @@ function revisarReferencia(texto, cursiva = null, tipo = null) {
     if (/[.,;]$/.test(u)) add("r_url_punto", "corregir", "El enlace no lleva punto al final", "La referencia termina en el enlace, sin punto.", i + u.length - 6, i + u.length);
     if (u.length > REGLAS.largoEnlace && !/doi\.org/i.test(u)) add("r_url_larga", "revisar", "Enlace muy largo", "La guía pide acortar los enlaces largos con un acortador. Comprueba que el enlace corto abra.", i, i + u.length);
   } else if (!/[.\]]\s*$/.test(texto) && !/\bdoi\b/i.test(texto)) add("r_final", "corregir", "Falta el punto final", "Si no hay enlace, la referencia termina en punto.", L - 12, L);
+
+  each(new RegExp(`(?<=[.\\]”]\\s*)(?:${BASES})\\b\\.?(?=\\s*(?:$|https?|x{6}))`, "gi"), (m, i, f) => add("r_base", "corregir", "El nombre de la base de datos no se escribe", "En APA 7 no se pone Redalyc, SciELO ni Dialnet. Va el DOI o el enlace del artículo.", i, f));
 
   /* Volumen, edición, ciudad y signos */
   if (clase === "articulo") {
@@ -820,7 +843,7 @@ function revisarDocumento(doc) {
       const p = P[k], tx = p.texto; if (!tx.trim() || p.celda) continue; const l = x => en(p, 0, 0, x), parte = partesReferencia(tx.trim());
       if (!parte && !/https?:|\d{4}/.test(tx)) { nota("l_noref", RF, "revisar", "Texto que no parece una referencia", "En esta lista van solo las referencias.", l()); continue; }
       const recorte = tx.length - tx.trimStart().length, cur = p.tramos.filter(r => r.pr.i).map(r => [r.i - recorte, r.i + r.s.length - recorte]);
-      for (const h of revisarReferencia(tx.trim(), cur)) nota("d_" + h.id, RF, h.grado, h.titulo, h.regla, en(p, h.i + recorte, h.f + recorte));
+      for (const h of revisarReferencia(tx.trim(), cur)) nota("d_" + h.id + h.grado, RF, h.grado, h.tituloDoc || h.titulo, h.regla, en(p, h.i + recorte, h.f + recorte, h.extra));
       if (!cerca(-(p.p.primera ?? 0), REGLAS.sangria, REGLAS.toleranciaSangria)) nota("l_francesa", RF, "corregir", "Falta la sangría francesa", "Párrafo > Sangría especial > Francesa: 1,27 cm. No uses tabulador ni Enter.", l((p.p.primera ?? 0) < -.05 ? cm(-p.p.primera) : "sin sangría francesa"));
       const il = interlineado(p); if (il === null || !cerca(il, 2, .06)) nota("l_inter", RF, "corregir", "Las referencias también van a doble espacio", "Párrafo > Interlineado > Doble.", l());
       const lt = p.tramos.filter(r => /[\p{L}]/u.test(r.s) && (r.pr.letra !== REGLAS.letra || (r.pr.tam || 10) !== REGLAS.tamano)); if (lt.length) nota("l_letra", RF, "corregir", `Referencias con otra letra o tamaño`, `Van en ${REGLAS.letra} ${REGLAS.tamano}.`, l([...new Set(lt.map(r => `${r.pr.letra} ${r.pr.tam || 10}`))].join(", ")));
